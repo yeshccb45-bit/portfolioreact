@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeshwanth C - porfolio web</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+        .container {
+            width: 95%;
+            max-width: 1100px;
+            margin: 32px auto;
+            background: rgba(255,255,255,0.85);
+            padding: 32px 28px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(44,62,80,0.18), 0 1.5px 8px rgba(33,147,176,0.10);
+            backdrop-filter: blur(8px);
+        }
+        .profile-section {
+            text-align: center;
+            padding: 44px 0 32px 0;
+            background: linear-gradient(120deg, #6dd5ed 0%, #2193b0 100%);
+            color: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(44,62,80,0.13);
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-section::before {
+            content: "";
+            position: absolute;
+            top: -60px; left: -60px;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle, #e0eafc 60%, transparent 100%);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .profile-section::after {
+            content: "";
+            position: absolute;
+            bottom: -60px; right: -60px;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle, #cfdef3 60%, transparent 100%);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .profile-picture {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin-bottom: 18px;
+            border: 7px solid #fff;
+            box-shadow: 0 8px 32px rgba(33,147,176,0.22), 0 2px 8px rgba(44,62,80,0.13);
+            object-fit: cover;
+            background: linear-gradient(135deg, #e0eafc 0%, #2193b0 100%);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-picture:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 16px 48px rgba(33,147,176,0.28), 0 8px 24px rgba(44,62,80,0.18);
+        }
+        .profile-name {
+            font-size: 2.8em;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(44,62,80,0.10);
+        }
+        .profile-title {
+            font-size: 1.35em;
+            color: #e0eafc;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .profile-summary {
+            margin: 0 auto;
+            max-width: 540px;
+            font-size: 1.18em;
+            line-height: 1.8;
+            color: #222;
+            background: rgba(255,255,255,0.7);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+            position: relative;
+            z-index: 1;
+        }
+        .nav {
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            border-radius: 12px;
+            margin: 0 0 24px 0;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.10);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav li {
+            margin: 0 4px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #fff;
+            padding: 16px 28px;
+            display: block;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 1px 4px rgba(44,62,80,0.08);
+        }
+        .nav a:hover, .nav a.active {
+            background: #fff;
+            color: #2193b0;
+            box-shadow: 0 2px 8px rgba(33,147,176,0.12);
+        }
+        .section {
+            margin: 44px 0;
+            padding: 36px 22px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+            position: relative;
+        }
+        .section::before {
+            content: "";
+            position: absolute;
+            top: -30px; left: -30px;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, #e0eafc 60%, transparent 100%);
+            opacity: 0.18;
+            z-index: 0;
+        }
+        .section-title {
+            font-size: 2.2em;
+            margin-bottom: 24px;
+            color: #2193b0;
+            border-bottom: 2.5px solid #6dd5ed;
+            padding-bottom: 12px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(44,62,80,0.10);
+        }
+        .skills-grid, .contact-grid {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .cert-grid {
+            margin-top: 24px;
+            display: block;
+        }
+        .cert-item {
+            margin-bottom: 24px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+            padding: 28px 18px;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .cert-item:hover {
+            box-shadow: 0 8px 32px rgba(33,147,176,0.18);
+            transform: translateY(-4px) scale(1.03);
+        }
+        
+        .skill-category, .contact-item, .timeline-item, .project-item {
+            border: none;
+            padding: 26px;
+            margin-bottom: 0;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .skill-category:hover, .contact-item:hover, .timeline-item:hover, .project-item:hover {
+            box-shadow: 0 8px 32px rgba(33,147,176,0.18);
+            transform: translateY(-4px) scale(1.02);
+        }
+        .skill-category h3 {
+            margin-bottom: 14px;
+            color: #2193b0;
+            font-size: 1.25em;
+            font-weight: 700;
+        }
+        .skill-item, .tech-tag {
+            display: inline-block;
+            background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+            color: #fff;
+            padding: 8px 22px;
+            margin: 6px 8px 6px 0;
+            border-radius: 24px;
+            font-size: 1.08em;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+            letter-spacing: 0.5px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .skill-item:hover, .tech-tag:hover {
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            transform: scale(1.08);
+        }
+        .timeline-item h3, .cert-item h3, .project-item h3, .contact-item h3 {
+            margin-bottom: 10px;
+            color: #2193b0;
+            font-size: 1.18em;
+            font-weight: 700;
+        }
+        .timeline-item .company, .cert-item .issuer {
+            color: #6dd5ed;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+        .timeline-item .date, .cert-item .date {
+            color: #888;
+            font-size: 1em;
+            font-style: italic;
+        }
+        .project-links a {
+            color: #2193b0;
+            text-decoration: underline;
+            margin-right: 10px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .project-links a:hover {
+            color: #6dd5ed;
+        }
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 98vw;
+                padding: 16px 2vw;
+            }
+            .profile-section {
+                padding: 16px 0 8px 0;
+            }
+            .profile-picture {
+                width: 120px;
+                height: 120px;
+            }
+            .section {
+                padding: 16px 2vw;
+            }
+            .skills-grid, .contact-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 16px;
+            }
+        }
+        @media (max-width: 900px) {
+            .container {
+                max-width: 100vw;
+                padding: 10px 2vw;
+            }
+            .profile-section {
+                padding: 10px 0 6px 0;
+            }
+            .profile-picture {
+                width: 90px;
+                height: 90px;
+            }
+            .section {
+                padding: 10px 2vw;
+            }
+            .skills-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .container {
+                width: 100vw;
+                padding: 2px;
+            }
+            .profile-section {
+                padding: 4px 0 2px 0;
+            }
+            .profile-picture {
+                width: 60px;
+                height: 60px;
+            }
+            .section {
+                padding: 4px 1vw;
+            }
+            .skills-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .cert-item, .skill-category, .contact-item, .timeline-item, .project-item {
+                padding: 12px 6px;
+            }
+            .section-title {
+                font-size: 1.2em;
+                padding-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation (moved to top) -->
+        <nav class="nav">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Technical Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="intro-message" style="margin: 32px 0 18px 0; text-align: center;">
+            <h2 style="font-size:2.2em; color:#2193b0; font-weight:700; margin-bottom:10px; letter-spacing:1px;">Welcome to My Portfolio!</h2>
+            <p style="font-size:1.25em; color:#333; max-width:600px; margin:0 auto; background:linear-gradient(90deg,#e0eafc 0%,#cfdef3 100%); border-radius:10px; padding:18px 24px; box-shadow:0 2px 8px rgba(44,62,80,0.07);">
+                Explore my journey as a Full Stack Web Developer, discover my skills, education, certifications, and projects.Thank you for visiting!
+            </p>
+        </div>
+        
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <img class="profile-picture" src="profilepic.jpg" alt="Profile Picture">
+            <h1 class="profile-name">Yeshwanth C</h1>
+            <p class="profile-title">Full Stack Web Developer</p>
+            <p class="profile-summary">
+                Aspiring Full Stack Developer with a strong passion for Cloud Computing and AI.
+                 Skilled in building web applications using HTML, CSS, JavaScript, Node.js, and MongoDB.
+                  Eager to learn, innovate, and contribute to real-world projects in a fast-paced tech environment.
+            </p>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>
+                    I’m Yeshwanth C, a BCA CLOUD COMPUTINGin student at CMR University with a strong passion
+                for Full Stack Development and Artificial Intelligence. I'm currently enhancing my skills
+                in web technologies like React.js, Node.js, MongoDB, and exploring AI tools and frameworks.
+                Eager to work on real-world projects, collaborate with tech communities, and grow as a versatile developer
+                </p>
+                <br>
+                <p>
+                    My expertise includes modern JavaScript frameworks, server-side development, 
+                    database management, and cloud deployment. I am passionate about writing 
+                    clean, maintainable code and staying updated with the latest industry trends 
+                    and best practices.
+                </p>
+                <br>
+                <p>
+                    When I'm not coding, I enjoy reading tech blogs, contributing to open-source 
+                    projects, and mentoring junior developers. I believe in continuous learning 
+                    and always strive to improve my skills and knowledge.
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical And Soft Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Frontend Technologies</h3>
+                    <span class="skill-item">HTML</span>
+                    <span class="skill-item">CSS</span>
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">React</span>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend Technologies</h3>
+                    <span class="skill-item">Node.js</span>
+                    <span class="skill-item">Express.js</span>
+                    <span class="skill-item">Next.js</span>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <span class="skill-item">MySQL</span>
+                    <span class="skill-item">PostgreSQL</span>
+                    <span class="skill-item">MongoDB</span>
+                </div>
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <span class="skill-item">Fast Learner</span>
+                    <span class="skill-item">Communication</span>
+                    <span class="skill-item">adaptability</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline-item">
+                <h3>Bachelor of Computer Applications BCA</h3>
+                <div class="company">CMR University </div>
+                <div class="date">2023 - 2026</div>
+                <ul>
+                    <li>Current cgpa(CGPA: 8.2/10)</li>
+                    <li>Specializing in Web development</li>
+                    <li>Specializing in cloud computing</li>
+                    <li>Passionate about full stack web development</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>secondary higher education PUC</h3>
+                <div class="company">Indranagar Composite PU College</div>
+                <div class="date">2021 - 2023</div>
+                <ul>
+                    <li>Percentage 87% out of 100%</li>
+                     <li>Graduated with 100/100 in computer science</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="timeline-item"
+                <h3> Full Stack Developer Intern</h3>
+                <div class="company">Eduphoenix Solutions pvt ltd</div>
+                <div class="date">June 2025 - August 2025</div>
+                <ul>
+                    <li>Assisted in the development of web applications using React.js and Node.js</li>
+                    <li>Learned and applied frontend & backend development practices</li>
+                    <li>Participated in team meetings and code reviews</li>
+                    <li>Developed a basic hotel booking project inspired by Booking.com as a group assignment</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="section">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <img src="Ai workshop.jpg" alt="AI Workshop Certificate" style="width:100%;max-width:220px;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(44,62,80,0.10);margin-bottom:14px;">
+                    <h3>AI Workshop Participation</h3>
+                    <div class="issuer">Organized by Be10x</div>
+                    <div class="date">2025</div>
+                    <p style="margin-top:10px;font-size:0.98em;color:#444;">Gained hands-on experience in Artificial Intelligence concepts, including machine learning and neural networks. Collaborated with peers on real-world AI projects and attended expert-led sessions.</p>
+                </div>
+                <div class="cert-item">
+                    <img src="internship.jpg" alt="Internship Certificate" style="width:100%;max-width:220px;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(44,62,80,0.10);margin-bottom:14px;">
+                    <h3>Full Stack Developer Internship</h3>
+                    <div class="issuer">Eduphoenix Solutions Pvt Ltd</div>
+                    <div class="date">2025</div>
+                    <p style="margin-top:10px;font-size:0.98em;color:#444;">Completed a professional internship focusing on web application development using React, Node.js, and MongoDB. Contributed to live client projects and enhanced teamwork and coding skills.</p>
+                </div>
+                <div class="cert-item">
+                    <img src="Npteliot.jpg" alt="NPTEL IoT Certificate" style="width:100%;max-width:220px;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(44,62,80,0.10);margin-bottom:14px;">
+                    <h3>NPTEL IoT Certification</h3>
+                    <div class="issuer">NPTEL (IIT)</div>
+                    <div class="date">2024</div>
+                    <p style="margin-top:10px;font-size:0.98em;color:#444;">Successfully completed the NPTEL course on Internet of Things, covering IoT architecture, sensors, cloud integration, and real-world applications. Demonstrated proficiency in IoT project development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-item">
+                <h3>hotel booking website</h3>
+                <p>
+                    A group project developed during Full Stack Developer Internship at EduPhoenix Solutions
+
+Built a hotel booking system using HTML, CSS, JavaScript, Node.js, JSON, and MongoDB
+
+Created frontend interfaces for hotel listing, booking form, user authentication, and booking confirmation
+
+Implemented backend APIs using Node.js and JSON for handling hotel data, user registration, login, and booking operations
+
+Used MongoDB to store hotel details, user information, and booking records
+
+Focused on implementing CRUD operations, form validation, and smooth data flow between frontend and backend
+
+Worked collaboratively in a team, following Agile methodology, with regular code reviews and team meetings
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">restful API</span>
+                    <span class="tech-tag">JSON</span>
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+                
+            </div>
+            
+            <div class="project-item">
+                <h3>CmrVibeWaves Live Broadcasting Portal</h3>
+                <p>
+                    CmrVibeWaves is a dynamic web-based live broadcasting portal designed to enable
+                    users to stream and watch live content in real time. The platform provides
+                    functionalities for user registration, live video streaming, real-time
+                    interactions, and content management.
+
+                    Role in the Project:
+                    Developed front-end using HTML, CSS, and JavaScript for a responsive and 
+                    interactive user interface.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">html</span>
+                    <span class="tech-tag">css</span>
+                    <span class="tech-tag">javascript</span>
+                    <span class="tech-tag">php</span>
+                    <span class="tech-tag">mysql</span>
+                </div>
+               
+            </div>
+            
+            <div class="project-item">
+                <h3>Bank management system</h3>
+                <p>
+                   The Bank Management System is a command-line based application developed for managing banking
+                    operations such as account creation, fund transactions, and customer record management.
+                    It focuses on core banking functionalities with a simple interface and uses MySQL commands
+                    directly through CLI for database management.
+
+                    Role in the Project:
+                    Managed MySQL database directly using CLI commands for creating tables, inserting data, 
+                    and running queries.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">html</span>
+                    <span class="tech-tag">css</span>
+                    <span class="tech-tag">php</span>
+                    <span class="tech-tag">mysql(command-line)</span>
+                </div>
+               
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3><span class="contact-icon">📧</span>Email</h3>
+                    <a href="mailto:yeshsutherock@gmail.com">yeshsutherock@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h3><span class="contact-icon">📱</span>Phone Number</h3>
+                    <a href="tel:+91 6366704266">+91 6366704266</a>
+                </div>
+                <div class="contact-item">
+                    <h3><span class="contact-icon">💼</span>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/yeshwanth-c1270" target="_blank">linkedin.com/in/yeshwanth-c1270</a>
+                </div>
+                <div class="contact-item">
+                    <h3><span class="contact-icon">🐙</span>GitHub</h3>
+                    <a href="https://github.com/yeshwanthc-1270" target="_blank">github.com/yeshwanthc-1270</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Simple fade-in animation for sections when scrolling
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply fade-in animation to all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Highlight active navigation item
+        function highlightActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.backgroundColor = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.backgroundColor = '#3498db';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightActiveNav);
+        window.addEventListener('load', highlightActiveNav);
+    </script>
+</body>
+</html>

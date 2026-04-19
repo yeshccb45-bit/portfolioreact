@@ -10,6 +10,7 @@ import iotCert from './assets/Npteliot.jpg'
 function App() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   
   const sectionRefs = {
     home: useRef(null),
@@ -64,6 +65,7 @@ function App() {
 
   const scrollTo = (section) => {
     sectionRefs[section].current.scrollIntoView({ behavior: 'smooth' })
+    setIsMenuOpen(false)
   }
 
   return (
@@ -72,7 +74,14 @@ function App() {
       <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container nav-container">
           <div className="logo">Yeshwanth.C</div>
-          <ul className="nav-links">
+          
+          <button className={`menu-toggle ${isMenuOpen ? 'open' : ''}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <ul className={`nav-links ${isMenuOpen ? 'mobile-open' : ''}`}>
             <li><a className={activeSection === 'home' ? 'active' : ''} onClick={() => scrollTo('home')}>Home</a></li>
             <li><a className={activeSection === 'about' ? 'active' : ''} onClick={() => scrollTo('about')}>About</a></li>
             <li><a className={activeSection === 'skills' ? 'active' : ''} onClick={() => scrollTo('skills')}>Skills</a></li>
@@ -93,7 +102,6 @@ function App() {
           <p className="hero-title">Full Stack Web Developer & Cloud Enthusiast</p>
           <div className="hero-btns">
             <button className="btn btn-primary" onClick={() => scrollTo('projects')}>View My Work</button>
-            <a href="mailto:yeshsutherock@gmail.com" className="btn btn-outline" style={{marginLeft: '16px'}}>Contact Me</a>
           </div>
         </div>
       </header>
@@ -103,19 +111,14 @@ function App() {
         <div className="container">
           <h2 className="section-title">About Me</h2>
           <div className="glass summary-card">
-            <p>
-              I’m Yeshwanth C, a BCA student specializing in **Cloud Computing** at CMR University. 
-              I have a strong passion for Full Stack Development and Artificial Intelligence. 
-              I'm currently enhancing my skills in web technologies like React.js, Node.js, MongoDB, 
-              and exploring AI tools and frameworks. Eager to work on real-world projects and grow as a versatile developer.
-            </p>
-          </div>
-          
-          <h3 style={{marginTop: '48px', marginBottom: '24px', textAlign: 'center'}}>Professional Summary</h3>
-          <div className="glass summary-card" style={{borderColor: 'var(--primary-light)'}}>
-            <p>
-              Motivated BCA student specializing in Cloud Computing with hands-on experience in full-stack development and cloud fundamentals. 
-              Passionate about building scalable web applications and AI-driven solutions. Strong problem-solving abilities with proven teamwork and communication skills.
+            <p style={{fontSize: '1.1rem', lineHeight: '1.8', textAlign: 'justify'}}>
+              I am Yeshwanth C, a dedicated Bachelor of Computer Applications student specializing in Cloud Computing at CMR University. 
+              Driven by a profound interest in full-stack development and artificial intelligence, I focus on building scalable, 
+              user-centric web applications using modern technologies such as React.js, Node.js, and MongoDB. My technical foundation 
+              is complemented by hands-on experience in cloud fundamentals and a growing expertise in AI-driven solutions. 
+              I am a proactive problem-solver with a strong commitment to continuous learning and technical excellence, 
+              eager to contribute to innovative projects in a collaborative, fast-paced environment where I can leverage 
+              my skills in both frontend and backend development to deliver impactful digital experiences.
             </p>
           </div>
         </div>
@@ -180,53 +183,64 @@ function App() {
         </div>
       </section>
 
-      {/* Education & Certs */}
+      {/* Education Section */}
       <section id="education" ref={sectionRefs.education} className="section">
         <div className="container">
-          <div className="card-grid">
-            <div>
-              <h2 className="section-title" style={{left: '0', transform: 'none'}}>Education</h2>
-              <div className="timeline-card glass">
-                <h3>BCA (Cloud Computing)</h3>
-                <div className="company">CMR University</div>
-                <div className="date">2023 - 2026</div>
-                <p>CGPA: 8.2 / 10</p>
-              </div>
-              <div className="timeline-card glass" style={{marginTop: '20px'}}>
-                <h3>Higher Education (PUC)</h3>
-                <div className="company">Indranagar Composite PU College</div>
-                <div className="date">2021 - 2023</div>
-                <p>87% - Graduated with 100/100 in Computer Science</p>
-              </div>
+          <h2 className="section-title">Education</h2>
+          <div className="education-stack" style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
+            <div className="timeline-card glass">
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <div className="mono" style={{fontSize: '0.8rem', marginBottom: '5px'}}>Cloud Computing</div>
+              <div className="company">CMR University, Bengaluru</div>
+              <div className="date">July 2023 - Present</div>
+              <p className="mono">CGPA: 8.0</p>
             </div>
-            
-            <div ref={sectionRefs.certifications}>
-              <h2 className="section-title" style={{left: '0', transform: 'none'}}>Certifications</h2>
-              <div className="card-grid" style={{gridTemplateColumns: '1fr'}}>
-                <CertItem image={aiCert} title="AI Workshop Participation" issuer="Be10x" year="2025" />
-                <CertItem image={internshipCert} title="Full Stack Developer" issuer="Eduphoenix Solutions" year="2025" />
-                <CertItem image={iotCert} title="NPTEL IoT Certification" issuer="IIT" year="2024" />
-              </div>
+            <div className="timeline-card glass">
+              <h3>Pre-University College (PCMC)</h3>
+              <div className="company">Indranagar Composite PU College, Bengaluru</div>
+              <div className="date">June 2021 - April 2023</div>
+            </div>
+            <div className="timeline-card glass">
+              <h3>High School (10th Standard)</h3>
+              <div className="company">St Joseph's Indian High School, Bengaluru</div>
+              <div className="date">June 2020 - April 2021</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Extra-Curricular & Languages */}
+      {/* Certifications Section */}
+      <section id="certifications" ref={sectionRefs.certifications} className="section">
+        <div className="container">
+          <h2 className="section-title">Certifications</h2>
+          <div style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
+            <CertItem image={aiCert} title="AI Workshop Participation" issuer="Organized by Be10x" year="2025" description="Gained hands-on experience in Artificial Intelligence concepts, including machine learning and neural networks. Collaborated with peers on real-world AI projects." />
+            <CertItem image={internshipCert} title="Full Stack Developer Internship" issuer="Eduphoenix Solutions Pvt Ltd" year="2025" description="Completed a professional internship focusing on web application development using React, Node.js, and MongoDB. Contributed to live client projects." />
+            <CertItem image={iotCert} title="NPTEL IoT Certification" issuer="NPTEL (IIT)" year="2024" description="Successfully completed the NPTEL course on Internet of Things, covering IoT architecture, sensors, and cloud integration." />
+          </div>
+        </div>
+      </section>
+
+      {/* Extra-Curricular Section */}
       <section className="section">
         <div className="container">
-          <div className="card-grid">
-            <div className="glass timeline-card">
-              <h3 className="gradient-text">Extra-Curricular Activities</h3>
-              <ul>
-                <li>Participated in community service programs (90 hours)</li>
-                <li>Completed community internship program (30 hours)</li>
-              </ul>
-            </div>
-            <div className="glass timeline-card">
-              <h3 className="gradient-text">Languages</h3>
-              <p style={{fontSize: '1.2rem', fontWeight: '600'}}>English • Hindi • Telugu • Tamil • Kannada</p>
-            </div>
+          <h2 className="section-title">Extra-Curricular</h2>
+          <div className="glass timeline-card">
+            <h3 className="gradient-text" style={{marginBottom: '20px'}}>Community Involvement</h3>
+            <ul>
+              <li>Participated in community service programs (90 hours)</li>
+              <li>Completed community internship program (30 hours)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Languages Section */}
+      <section className="section">
+        <div className="container">
+          <h2 className="section-title">Languages</h2>
+          <div className="glass timeline-card">
+            <p className="mono" style={{fontSize: '1.5rem', fontWeight: '700'}}>English • Hindi • Telugu • Tamil • Kannada</p>
           </div>
         </div>
       </section>
@@ -236,7 +250,7 @@ function App() {
         <div className="container">
           <h2 className="section-title">Get In Touch</h2>
           <div className="contact-grid">
-            <ContactItem icon="📧" title="Email" value="yeshsutherock@gmail.com" link="mailto:yeshsutherock@gmail.com" />
+            <ContactItem icon="📧" title="Email" value="yeshccb45@gmail.com" link="mailto:yeshccb45@gmail.com" />
             <ContactItem icon="📱" title="Phone" value="+91 6366704266" link="tel:+916366704266" />
             <ContactItem icon="💼" title="LinkedIn" value="Connect" link="https://linkedin.com/in/yeshwanth-c1270" />
             <ContactItem icon="🐙" title="GitHub" value="Follow" link="https://github.com/yeshwanthc-1270" />
@@ -281,13 +295,16 @@ function ProjectCard({ title, description, tags, featured }) {
   )
 }
 
-function CertItem({ image, title, issuer, year }) {
+function CertItem({ image, title, issuer, year, description }) {
   return (
-    <div className="glass" style={{display: 'flex', gap: '16px', padding: '16px', borderRadius: '12px', alignItems: 'center'}}>
-      <img src={image} alt={title} style={{width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover'}} />
-      <div>
-        <h4 style={{fontSize: '0.95rem'}}>{title}</h4>
-        <p style={{fontSize: '0.8rem', color: 'var(--text-muted)'}}>{issuer} • {year}</p>
+    <div className="glass cert-full-card">
+      <div className="cert-image-container">
+        <img src={image} alt={title} className="cert-img-full" />
+      </div>
+      <div className="cert-content">
+        <h4 className="mono" style={{color: 'var(--primary)', fontSize: '1.2rem', marginBottom: '10px'}}>{title}</h4>
+        <div className="mono" style={{fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '15px'}}>{issuer} | {year}</div>
+        <p style={{fontSize: '0.95rem', opacity: 0.9}}>{description}</p>
       </div>
     </div>
   )
@@ -296,9 +313,9 @@ function CertItem({ image, title, issuer, year }) {
 function ContactItem({ icon, title, value, link }) {
   return (
     <div className="contact-item glass">
-      <div style={{fontSize: '2rem', marginBottom: '12px'}}>{icon}</div>
+      <span className="icon">{icon}</span>
       <h3>{title}</h3>
-      <a href={link} target="_blank" rel="noreferrer">{value}</a>
+      <a href={link} target={link.startsWith('http') ? '_blank' : '_self'} rel="noreferrer">{value}</a>
     </div>
   )
 }

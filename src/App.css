@@ -1,21 +1,22 @@
-/* Navbar */
+/* Tech Navbar */
 .navbar {
   position: fixed;
   top: 0;
-  left: 0;
   width: 100%;
-  height: 80px;
+  height: clamp(70px, 10vh, 90px);
   display: flex;
   align-items: center;
   z-index: 1000;
-  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navbar.scrolled {
-  height: 70px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-sm);
+  background: hsla(222, 47%, 7%, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--primary-glow);
+  height: clamp(60px, 8vh, 70px);
 }
 
 .nav-container {
@@ -26,20 +27,24 @@
 }
 
 .logo {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.5rem;
+  font-family: var(--font-mono);
   font-weight: 800;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   color: var(--primary);
+  text-shadow: 0 0 10px var(--primary-glow);
 }
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: clamp(1rem, 2vw, 2.5rem);
 }
 
 .nav-links a {
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
   color: var(--text-muted);
+  cursor: pointer;
   position: relative;
 }
 
@@ -62,221 +67,282 @@
   width: 100%;
 }
 
-/* Hero Section */
+/* Hero Section - Clean & Left-Aligned */
 .hero {
-  height: 100vh;
+  min-height: 80vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  text-align: center;
-  padding-top: 80px;
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 60px;
+  scroll-snap-align: start;
 }
 
-.hero-content {
-  max-width: 800px;
-}
-
-.profile-img-container {
-  width: 200px;
-  height: 200px;
-  margin: 0 auto 32px;
-  border-radius: 50%;
-  padding: 8px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  box-shadow: var(--shadow-lg);
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.profile-img-container:hover {
-  transform: scale(1.05) rotate(5deg);
-}
-
-.profile-img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid var(--white);
+.hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Left aligned */
+  text-align: left;
 }
 
 .hero h1 {
-  font-size: 4rem;
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
+  max-width: 15ch;
+  letter-spacing: -0.03em;
 }
 
 .hero-title {
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--primary);
+  margin-bottom: 2.5rem;
+  max-width: 50ch;
+  border-left: 2px solid var(--primary);
+  padding-left: 20px;
 }
 
-/* Summary Section */
-.summary-card {
-  padding: 40px;
-  border-radius: var(--radius-lg);
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: var(--text-main);
-  text-align: center;
+.profile-img-container {
+  width: clamp(100px, 15vw, 160px);
+  height: clamp(100px, 15vw, 160px);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--primary);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  background: var(--bg-card);
 }
 
-/* Skills Section */
-.skills-grid {
+.profile-img-container::after {
+  content: '';
+  position: absolute;
+  top: -10px; right: -10px;
+  width: 30px; height: 30px;
+  border-top: 2px solid var(--primary);
+  border-right: 2px solid var(--primary);
+}
+
+.profile-img-container::before {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: -10px;
+  width: 30px; height: 30px;
+  border-bottom: 2px solid var(--primary);
+  border-left: 2px solid var(--primary);
+}
+
+.profile-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(10%) contrast(1.1);
+}
+
+/* Adaptive Grids - Tighter */
+.skills-grid, .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 25vw, 320px), 1fr));
+  gap: 1rem;
 }
 
-.skill-card {
-  padding: 32px;
-  border-radius: var(--radius-md);
-  transition: transform 0.3s ease;
+.skill-card, .timeline-card, .project-card, .summary-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.skill-card:hover {
-  transform: translateY(-10px);
+.summary-card {
+  border-left: 4px solid var(--primary);
+  text-align: left; /* Clean left alignment */
 }
 
 .skill-card h3 {
-  margin-bottom: 24px;
+  font-family: var(--font-mono);
   color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .skill-tag {
-  padding: 8px 16px;
-  background: var(--white);
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 6px 14px;
+  background: hsla(190, 100%, 50%, 0.05);
+  border: 1px solid hsla(190, 100%, 50%, 0.2);
+  color: var(--primary);
   transition: all 0.3s ease;
 }
 
 .skill-tag:hover {
   background: var(--primary);
-  color: white;
-  transform: scale(1.1);
+  color: var(--bg-deep);
+  transform: scale(1.05);
 }
 
-/* Experience & Projects */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 32px;
-}
-
-.timeline-card {
-  padding: 32px;
-  border-radius: var(--radius-md);
-  position: relative;
-}
-
-.timeline-card h3 {
-  margin-bottom: 8px;
-}
-
-.company {
-  color: var(--primary);
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.date {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-style: italic;
-  margin-bottom: 20px;
-}
-
-.timeline-card ul {
-  padding-left: 20px;
-}
-
-.timeline-card li {
-  margin-bottom: 12px;
-  position: relative;
-}
-
-.timeline-card li::before {
-  content: '→';
-  position: absolute;
-  left: -20px;
-  color: var(--primary);
-}
-
-/* Project Specific */
+/* Project Cards */
 .project-card {
-  overflow: hidden;
-  padding: 0;
+  border-top: 4px solid var(--primary);
+  justify-content: space-between;
 }
 
 .project-info {
-  padding: 32px;
+  flex-grow: 1;
 }
 
 .featured-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: var(--primary);
+  color: var(--bg-deep);
+  padding: 4px 10px;
+  margin-bottom: 1rem;
   display: inline-block;
-  padding: 4px 12px;
-  background: var(--accent);
-  color: white;
-  font-size: 0.75rem;
   font-weight: 700;
-  border-radius: 4px;
-  margin-bottom: 12px;
-  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* Contact Section */
+/* Experience & Timeline */
+.company {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.timeline-card ul {
+  padding-left: 1.2rem;
+}
+
+.timeline-card li {
+  margin-bottom: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Contact Grid */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(150px, 20vw, 250px), 1fr));
+  gap: 1.5rem;
 }
 
 .contact-item {
-  padding: 24px;
-  border-radius: var(--radius-md);
-  text-align: center;
-  transition: all 0.3s ease;
+  padding: 1.5rem;
+  text-align: left; /* Clean alignment */
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-item .icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.contact-item a {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  word-break: break-all;
 }
 
 .contact-item:hover {
   background: var(--primary);
-  color: white;
 }
 
-.contact-item h3 {
-  font-size: 1rem;
-  margin-bottom: 8px;
+.contact-item:hover a, .contact-item:hover h3, .contact-item:hover .icon {
+  color: var(--bg-deep);
 }
 
-.contact-item a {
-  font-weight: 600;
-  font-size: 0.9rem;
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
 }
 
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-  
+@media (max-width: 1024px) {
   .nav-links {
-    display: none; /* In a real app, I'd add a hamburger menu */
+    display: none;
   }
   
-  .card-grid {
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 10px;
+  }
+  
+  .menu-toggle span {
+    width: 30px;
+    height: 2px;
+    background: var(--primary);
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .nav-links.mobile-open {
+    display: flex;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: var(--bg-deep);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    z-index: 999;
+    font-size: 1.5rem;
+  }
+  
+  .nav-links.mobile-open a {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 80px;
+    text-align: left;
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  
+  .profile-img-container {
+    margin-bottom: 2rem;
+  }
+  
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 }
+
+.cert-full-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-sm); margin-bottom: 20px; } .cert-image-container { width: 100%; background: #000; display: flex; justify-content: center; padding: 20px; } .cert-img-full { max-width: 100%; max-height: 400px; object-fit: contain; } .cert-content { padding: 24px; } @media (min-width: 768px) { .cert-full-card { flex-direction: row; } .cert-image-container { width: 40%; border-right: 1px solid var(--primary-glow); } .cert-content { width: 60%; display: flex; flex-direction: column; justify-content: center; } }

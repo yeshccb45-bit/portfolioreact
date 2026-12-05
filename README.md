@@ -1,24 +1,31 @@
-# Yeshwanth C - Premium Portfolio
+# Yeshwanth C — Portfolio
 
-A modern, recruiter-friendly portfolio built with **React** and **Vite**. 
+A responsive, single-page developer portfolio built with React and Vite.
 
 ## Features
-- **Premium Design**: HSL color palette, glassmorphism, and modern typography.
-- **Dynamic Animations**: Smooth scrolling and fade-in effects on scroll.
-- **Comprehensive Content**: Includes professional summary, skills, experience, projects (featuring SkillMorph), and more.
-- **Fully Responsive**: Optimized for all screen sizes.
 
-## Tech Stack
-- **Frontend**: React.js
-- **Build Tool**: Vite
-- **Styling**: Vanilla CSS (Premium Design System)
-- **Deployment**: Ready for Vercel
+- Dark and light themes with a saved theme preference.
+- Responsive navigation, section highlights, and accessible mobile menu.
+- Reduced-motion-aware section reveals and subtle interaction states.
+- Portfolio, experience, education, certification, and contact sections.
+- Semantic page structure, keyboard focus styling, and SEO metadata.
 
-## Getting Started
-1. Clone the repository.
-2. Run `npm install` to install dependencies.
-3. Run `npm run dev` to start the development server.
-4. Run `npm run build` to create a production-ready build in the `dist` folder.
+## Tech stack
 
-## Deployment
-This project is optimized for deployment on **Vercel**. Simply push to GitHub and connect your repository to Vercel for automatic deployments.
+- React
+- Vite
+- Vanilla CSS design tokens
+
+## Getting started
+
+1. Install dependencies with `npm install`.
+2. Start the development server with `npm run dev`.
+3. Run `npm run build` to create the production build in `dist`.
+4. Run `npm run lint` to check the source.
+
+## Portfolio assets and links
+
+The profile and certificate images are stored in `src/assets`. Social links point to
+Yeshwanth's existing GitHub and LinkedIn profiles. Project-specific repository and demo
+URLs, and a résumé file, were not present in the repository; the résumé calls to action
+therefore open an email request rather than linking to a missing download.

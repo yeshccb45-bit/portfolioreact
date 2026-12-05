@@ -1,0 +1,132 @@
+import { personalInfo, projects } from '../data/portfolioData'
+import { ArrowUpRightIcon, GitHubIcon } from './Icons'
+import { SectionHeading } from './SectionHeading'
+
+function ProjectPreview({ project, index }) {
+  return (
+    <div className={`project-art project-art-${index + 1}`} aria-hidden="true">
+      <div className="art-window">
+        <div className="art-window-bar">
+          <span className="art-window-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="art-window-title">{project.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
+        </div>
+
+        {project.previewType === 'platform' && (
+          <div className="art-body art-body-platform">
+            <div className="art-mark">{project.mark}</div>
+            <div className="art-metrics">
+              <div className="art-pill">Pathway Active</div>
+              <div className="art-lines">
+                <i />
+                <i />
+              </div>
+            </div>
+            <div className="art-modules">
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+        )}
+
+        {project.previewType === 'broadcast' && (
+          <div className="art-body art-body-broadcast">
+            <div className="art-mark art-mark-round">{project.mark}</div>
+            <div className="art-waveform">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+        )}
+
+        {project.previewType === 'cli' && (
+          <div className="art-body art-body-cli">
+            <div className="cli-line">
+              <span className="cli-prompt">$</span> bank-cli --status
+            </div>
+            <div className="cli-line cli-muted">mysql: connected (3306)</div>
+            <div className="cli-line cli-success">accounts.verified: OK</div>
+          </div>
+        )}
+      </div>
+      <span className="project-index">0{index + 1}</span>
+    </div>
+  )
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="section reveal">
+      <div className="container">
+        <SectionHeading
+          index="04"
+          title="Selected projects"
+          description="Applications and systems I’ve engineered across full-stack web development and databases."
+        />
+
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <article
+              className={`project-card ${project.featured ? 'project-featured' : ''}`}
+              key={project.title}
+            >
+              <ProjectPreview project={project} index={index} />
+
+              <div className="project-content">
+                <div className="project-header">
+                  <p className="project-kind">{project.kind}</p>
+                  {project.featured && <span className="featured-badge">Featured</span>}
+                </div>
+                <h3>{project.title}</h3>
+                <p className="project-description">{project.description}</p>
+
+                <div className="skill-tags">
+                  {project.tags.map((tag) => (
+                    <span className="skill-tag" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-links">
+                  <a
+                    className="project-link"
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.title} on GitHub`}
+                  >
+                    <GitHubIcon />
+                    <span>View on GitHub</span>
+                    <ArrowUpRightIcon />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="projects-footer">
+          <a
+            className="text-link"
+            href={personalInfo.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Explore more repositories on GitHub</span>
+            <ArrowUpRightIcon />
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}

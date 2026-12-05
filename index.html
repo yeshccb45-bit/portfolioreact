@@ -1,10 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yeshwanth C | Portfolio</title>
+    <meta name="theme-color" content="#080B14" />
+    <meta
+      name="description"
+      content="Yeshwanth C is a Full Stack Web Developer and Cloud Computing student in Bengaluru, building scalable web applications with React, Node.js, MongoDB, and modern cloud technologies."
+    />
+    <meta
+      name="keywords"
+      content="Yeshwanth C, Full Stack Developer, React Developer, Node.js, Cloud Computing, Portfolio, Bengaluru, Software Engineer"
+    />
+    <meta name="author" content="Yeshwanth C" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yeshwanth C | Full Stack Developer & Cloud Enthusiast" />
+    <meta
+      property="og:description"
+      content="Full stack web developer and cloud computing student building thoughtful, scalable digital experiences."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yeshwanth C | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full stack web developer and cloud computing student in Bengaluru."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Yeshwanth C | Full Stack Developer & Cloud Enthusiast</title>
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme')
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#080B14')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -5,21 +5,23 @@
 :root {
   color-scheme: dark;
 
-  /* Core Palette (Dark - Default) */
-  --bg-primary: #080B14;
-  --bg-secondary: #101625;
-  --bg-card: #141C2E;
-  --bg-card-hover: #182238;
-  --bg-glass: rgba(16, 22, 37, 0.72);
-  --bg-nav: rgba(8, 11, 20, 0.82);
+  /* Core Palette (Dark Futuristic - Default) */
+  --bg-primary: #050814;
+  --bg-secondary: #090F22;
+  --bg-card: rgba(13, 20, 40, 0.72);
+  --bg-card-solid: #0D1428;
+  --bg-card-hover: rgba(19, 29, 56, 0.88);
+  --bg-glass: rgba(11, 17, 36, 0.76);
+  --bg-nav: rgba(5, 8, 20, 0.8);
 
-  /* Accents */
-  --accent-primary: #6366F1;
-  --accent-primary-hover: #4F46E5;
-  --accent-primary-soft: rgba(99, 102, 241, 0.14);
-  --accent-primary-text: #818CF8;
-  --accent-secondary: #06B6D4;
-  --accent-secondary-soft: rgba(6, 182, 212, 0.14);
+  /* Accents: Electric Blue, Neon Cyan & Subtle Violet */
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #2563EB;
+  --accent-primary-soft: rgba(59, 130, 246, 0.14);
+  --accent-primary-text: #60A5FA;
+  --accent-secondary: #22D3EE;
+  --accent-secondary-soft: rgba(34, 211, 238, 0.12);
+  --accent-violet: #8B5CF6;
   --accent-emerald: #10B981;
 
   /* Text */
@@ -28,16 +30,16 @@
   --text-muted: #94A3B8;
 
   /* Borders & Dividers */
-  --border-subtle: rgba(148, 163, 184, 0.15);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --border-accent: rgba(99, 102, 241, 0.4);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.24);
+  --border-accent: rgba(59, 130, 246, 0.45);
 
   /* Decorative & Surface Tokens */
   --tag-bg: rgba(148, 163, 184, 0.08);
-  --hero-grid: rgba(148, 163, 184, 0.12);
-  --cert-bg: #0B101D;
-  --shadow-card: 0 20px 45px rgba(2, 6, 23, 0.45);
-  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.16);
+  --hero-grid: rgba(56, 189, 248, 0.08);
+  --cert-bg: #070B18;
+  --shadow-card: 0 22px 50px rgba(2, 6, 23, 0.55);
+  --shadow-glow: 0 0 48px rgba(59, 130, 246, 0.16);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -72,16 +74,18 @@
   --bg-primary: #F8FAFC;
   --bg-secondary: #F1F5F9;
   --bg-card: #FFFFFF;
+  --bg-card-solid: #FFFFFF;
   --bg-card-hover: #F8FAFC;
   --bg-glass: rgba(255, 255, 255, 0.84);
   --bg-nav: rgba(248, 250, 252, 0.86);
 
-  --accent-primary: #4F46E5;
-  --accent-primary-hover: #4338CA;
-  --accent-primary-soft: rgba(79, 70, 229, 0.1);
-  --accent-primary-text: #4F46E5;
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-primary-soft: rgba(37, 99, 235, 0.1);
+  --accent-primary-text: #2563EB;
   --accent-secondary: #0891B2;
   --accent-secondary-soft: rgba(8, 145, 178, 0.1);
+  --accent-violet: #7C3AED;
   --accent-emerald: #059669;
 
   --text-main: #0F172A;

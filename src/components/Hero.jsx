@@ -1,4 +1,3 @@
-import profilePic from '../assets/profilepic.jpg'
 import { heroSpecialties, personalInfo } from '../data/portfolioData'
 import {
   ArrowRightIcon,
@@ -84,32 +83,52 @@ export function Hero() {
         </div>
 
         <div className="hero-visual">
-          <div className="portrait-card">
-            <div className="portrait-frame">
-              <img
-                src={profilePic}
-                alt={`Portrait of ${personalInfo.name}`}
-                className="profile-img"
-                width="390"
-                height="440"
-                fetchPriority="high"
-              />
-              <div className="portrait-overlay" aria-hidden="true" />
-              <div className="portrait-caption">
-                <div className="caption-location">
-                  <MapPinIcon />
-                  <div>
-                    <strong>{personalInfo.location}</strong>
-                    <small>Developer &middot; Lifelong Learner</small>
-                  </div>
-                </div>
-                <span className="caption-coords">{personalInfo.coordinates}</span>
+          <div className="dev-card" aria-label="Developer profile summary">
+            <div className="dev-card-bar">
+              <div className="dev-card-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
+              <span className="dev-card-filename">developer.config.ts</span>
             </div>
 
-            <div className="floating-badge" aria-hidden="true">
-              <span className="floating-badge-dot" />
-              <span>React &middot; Node.js &middot; Cloud</span>
+            <div className="dev-card-body">
+              <div className="dev-code-line">
+                <span className="code-key">const</span>{' '}
+                <span className="code-var">engineer</span> = {'{'}
+              </div>
+              <div className="dev-code-line dev-indent">
+                <span className="code-prop">name:</span>{' '}
+                <span className="code-str">&apos;{personalInfo.name}&apos;</span>,
+              </div>
+              <div className="dev-code-line dev-indent">
+                <span className="code-prop">location:</span>{' '}
+                <span className="code-str">&apos;{personalInfo.location}&apos;</span>,
+              </div>
+              <div className="dev-code-line dev-indent">
+                <span className="code-prop">education:</span>{' '}
+                <span className="code-str">&apos;Master&rsquo;s · BCA (8.48 CGPA)&apos;</span>,
+              </div>
+              <div className="dev-code-line dev-indent">
+                <span className="code-prop">stack:</span> [
+                <span className="code-str">&apos;React&apos;</span>,{' '}
+                <span className="code-str">&apos;Node.js&apos;</span>,{' '}
+                <span className="code-str">&apos;Cloud&apos;</span>],
+              </div>
+              <div className="dev-code-line dev-indent">
+                <span className="code-prop">available:</span>{' '}
+                <span className="code-bool">true</span>,
+              </div>
+              <div className="dev-code-line">{'}'}</div>
+            </div>
+
+            <div className="dev-card-footer">
+              <span className="dev-footer-item">
+                <MapPinIcon />
+                <span>{personalInfo.location}</span>
+              </span>
+              <span className="dev-footer-coords">{personalInfo.coordinates}</span>
             </div>
           </div>
         </div>

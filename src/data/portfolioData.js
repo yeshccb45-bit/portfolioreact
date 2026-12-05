@@ -13,7 +13,7 @@ export const personalInfo = {
   phone: '+91 6366704266',
   phoneHref: 'tel:+916366704266',
   github: 'https://github.com/yeshwanthc-1270',
-  linkedin: 'https://linkedin.com/in/yeshwanth-c1270',
+  linkedin: 'https://www.linkedin.com/in/yeshwanth-c1270/',
   resumeHref: 'mailto:yeshccb45@gmail.com?subject=Resume%20request',
 }
 

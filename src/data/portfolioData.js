@@ -33,8 +33,8 @@ export const heroSpecialties = [
 ]
 
 export const aboutFacts = [
-  { value: '8.0', label: 'Current CGPA' },
-  { value: 'BCA', label: 'Cloud Computing' },
+  { value: '8.48', label: 'BCA CGPA' },
+  { value: 'Masters', label: 'East Point College' },
   { value: '120+', label: 'Community & Intern Hours' },
 ]
 
@@ -151,11 +151,17 @@ export const projects = [
 
 export const educationList = [
   {
-    period: 'JUL 2023 — PRESENT',
+    period: 'PRESENT',
+    title: "Master's Degree",
+    detail: 'Currently Pursuing',
+    institution: 'East Point College of Higher Education, Bengaluru',
+  },
+  {
+    period: 'JUL 2023 — 2026',
     title: 'Bachelor of Computer Applications',
     detail: 'Specialization in Cloud Computing',
     institution: 'CMR University, Bengaluru',
-    result: 'CGPA: 8.0',
+    result: 'CGPA: 8.48',
   },
   {
     period: 'JUN 2021 — APR 2023',

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { achievementsAndCerts } from '../data/portfolioData'
-import { CloseIcon, TrophyIcon } from './Icons'
+import { achievementsAndCerts, personalInfo } from '../data/portfolioData'
+import { ArrowUpRightIcon, CloseIcon, TrophyIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Certifications() {
@@ -60,6 +60,19 @@ export function Certifications() {
             </article>
           ))}
         </div>
+
+        <p className="section-reference section-footer-note">
+          View additional certificates, workshop highlights, and achievements on my{' '}
+          <a
+            className="inline-ref-link"
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn profile <ArrowUpRightIcon />
+          </a>
+          .
+        </p>
       </div>
 
       {selectedCert && (

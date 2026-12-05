@@ -162,15 +162,18 @@ export function Projects() {
         </div>
 
         <div className="projects-footer">
-          <a
-            className="text-link"
-            href={personalInfo.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>View GitHub Profile ({personalInfo.github.replace('https://', '')})</span>
-            <ArrowUpRightIcon />
-          </a>
+          <p className="section-reference">
+            Explore more source code, practice repositories, and ongoing builds on{' '}
+            <a
+              className="inline-ref-link"
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ({personalInfo.github.replace('https://', '')}) <ArrowUpRightIcon />
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

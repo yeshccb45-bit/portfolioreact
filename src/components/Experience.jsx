@@ -1,4 +1,5 @@
-import { experiences } from '../data/portfolioData'
+import { experiences, personalInfo } from '../data/portfolioData'
+import { ArrowUpRightIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
@@ -44,6 +45,19 @@ export function Experience() {
             </article>
           ))}
         </div>
+
+        <p className="section-reference section-footer-note">
+          For complete role details and professional activity, visit my{' '}
+          <a
+            className="inline-ref-link"
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn profile <ArrowUpRightIcon />
+          </a>
+          .
+        </p>
       </div>
     </section>
   )

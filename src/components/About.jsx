@@ -1,4 +1,5 @@
-import { aboutFacts } from '../data/portfolioData'
+import { aboutFacts, personalInfo } from '../data/portfolioData'
+import { ArrowUpRightIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function About() {
@@ -43,6 +44,27 @@ export function About() {
               My core interests lie in software engineering, full-stack architecture,
               cloud computing, and applied AI—focused on building clean, reliable, and
               accessible digital solutions.
+            </p>
+            <p className="section-reference">
+              For my latest career updates and background, connect on{' '}
+              <a
+                className="inline-ref-link"
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <ArrowUpRightIcon />
+              </a>{' '}
+              or explore my repositories on{' '}
+              <a
+                className="inline-ref-link"
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <ArrowUpRightIcon />
+              </a>
+              .
             </p>
           </div>
         </div>

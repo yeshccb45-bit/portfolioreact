@@ -14,9 +14,7 @@ import { Skills } from './components/Skills'
 
 function getInitialTheme() {
   try {
-    const saved = localStorage.getItem('portfolio-theme')
-    if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    return localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
   } catch {
     return 'dark'
   }
@@ -26,6 +24,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [theme, setTheme] = useState(getInitialTheme)
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -39,6 +38,30 @@ function App() {
       // Theme still applies in-memory when localStorage is unavailable.
     }
   }, [theme])
+
+  useEffect(() => {
+    let rafId = null
+    const updateScroll = () => {
+      const doc = document.documentElement
+      const total = doc.scrollHeight - window.innerHeight
+      const progress = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0
+      setScrollProgress(progress)
+      rafId = null
+    }
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScroll)
+      }
+    }
+
+    updateScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
 
   useEffect(() => {
     const revealElements = document.querySelectorAll('.reveal')
@@ -83,6 +106,13 @@ function App() {
 
   return (
     <div className="portfolio-root">
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div
+          className="scroll-progress-bar"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

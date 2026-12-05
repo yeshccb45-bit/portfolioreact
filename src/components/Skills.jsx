@@ -1,5 +1,5 @@
-import { skillCategories } from '../data/portfolioData'
-import { SkillCategoryIcon } from './Icons'
+import { personalInfo, skillCategories } from '../data/portfolioData'
+import { ArrowUpRightIcon, SkillCategoryIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Skills() {
@@ -32,6 +32,19 @@ export function Skills() {
             </article>
           ))}
         </div>
+
+        <p className="section-reference section-footer-note">
+          See how I apply these technologies across codebases and practice projects on{' '}
+          <a
+            className="inline-ref-link"
+            href={personalInfo.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <ArrowUpRightIcon />
+          </a>
+          .
+        </p>
       </div>
     </section>
   )

@@ -82,6 +82,28 @@ export function Resume() {
             </object>
           </div>
         </div>
+
+        <p className="section-reference section-footer-note">
+          You can also review my full profile and recent updates on{' '}
+          <a
+            className="inline-ref-link"
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn <ArrowUpRightIcon />
+          </a>{' '}
+          and{' '}
+          <a
+            className="inline-ref-link"
+            href={personalInfo.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <ArrowUpRightIcon />
+          </a>
+          .
+        </p>
       </div>
     </section>
   )

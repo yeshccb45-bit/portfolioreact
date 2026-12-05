@@ -1380,6 +1380,41 @@
   height: 1rem;
 }
 
+.section-reference {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.section-footer-note {
+  margin-top: 1.75rem;
+}
+
+.card-reference {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+}
+
+.inline-ref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent-primary-text);
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.inline-ref-link:hover {
+  color: var(--accent-secondary);
+}
+
+.inline-ref-link svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
 /* ==========================================================================
    Education & Beyond Section
    ========================================================================== */

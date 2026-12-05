@@ -1,4 +1,5 @@
-import { communityInfo, educationList } from '../data/portfolioData'
+import { communityInfo, educationList, personalInfo } from '../data/portfolioData'
+import { ArrowUpRightIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Education() {
@@ -60,6 +61,19 @@ export function Education() {
                 ))}
               </div>
             </div>
+
+            <p className="section-reference card-reference">
+              Academic milestones and updates are also shared on{' '}
+              <a
+                className="inline-ref-link"
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <ArrowUpRightIcon />
+              </a>
+              .
+            </p>
           </aside>
         </div>
       </div>

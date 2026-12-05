@@ -39,12 +39,7 @@
       ;(function () {
         try {
           var saved = localStorage.getItem('portfolio-theme')
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
+          var theme = saved === 'light' ? 'light' : 'dark'
           document.documentElement.dataset.theme = theme
           var meta = document.querySelector('meta[name="theme-color"]')
           if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#080B14')

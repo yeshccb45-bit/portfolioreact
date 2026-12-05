@@ -57,27 +57,8 @@ export function Resume() {
               <div className="resume-fallback">
                 <p>
                   Your browser does not support inline PDF embedding. Use the options
-                  below to open or download the resume PDF.
+                  above to open or download the resume PDF.
                 </p>
-                <div className="resume-actions">
-                  <a
-                    className="button button-secondary"
-                    href={personalInfo.resumeHref}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>View Full Resume</span>
-                    <ArrowUpRightIcon />
-                  </a>
-                  <a
-                    className="button button-primary"
-                    href={personalInfo.resumeHref}
-                    download={personalInfo.resumeDownloadName}
-                  >
-                    <DownloadIcon />
-                    <span>Download Resume</span>
-                  </a>
-                </div>
               </div>
             </object>
           </div>

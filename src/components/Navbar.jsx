@@ -77,6 +77,7 @@ export function Navbar({ activeSection, theme, toggleTheme, isMenuOpen, setIsMen
                 type="button"
                 onClick={toggleTheme}
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                aria-pressed={theme === 'light'}
                 title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               >
                 {theme === 'dark' ? <SunIcon /> : <MoonIcon />}

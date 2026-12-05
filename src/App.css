@@ -111,10 +111,17 @@
 }
 
 .nav-panel {
-  gap: clamp(0.85rem, 2vw, 2rem);
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.65rem, 1.3vw, 1.25rem);
+  margin-left: clamp(1.5rem, 3vw, 3rem);
 }
 
 .nav-links {
+  justify-content: center;
   gap: clamp(0.65rem, 1.4vw, 1.35rem);
   list-style: none;
 }
@@ -156,6 +163,8 @@
 }
 
 .nav-actions {
+  justify-self: end;
+  flex: none;
   gap: 0.75rem;
 }
 
@@ -2274,13 +2283,16 @@
     right: 0;
     left: 0;
     display: none;
+    grid-template-columns: 1fr;
     flex-direction: column;
     align-items: stretch;
     gap: 1.25rem;
+    margin-left: 0;
     padding: 1.25rem var(--container-gutter) 1.75rem;
     background: var(--bg-primary);
     border-bottom: 1px solid var(--border-strong);
     box-shadow: var(--shadow-card);
+    flex: none;
   }
 
   .nav-panel.mobile-open {
@@ -2312,6 +2324,8 @@
   }
 
   .nav-actions {
+    justify-self: stretch;
+    width: 100%;
     justify-content: space-between;
   }
 
@@ -2354,6 +2368,29 @@
 
   .project-featured {
     grid-column: auto;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .nav-panel {
+    gap: 0.55rem;
+    margin-left: 1rem;
+  }
+
+  .nav-links {
+    gap: 0.7rem;
+  }
+
+  .nav-links a {
+    font-size: 0.76rem;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  .nav-resume {
+    padding-inline: 0.75rem;
   }
 }
 

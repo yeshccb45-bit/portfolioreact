@@ -5,7 +5,7 @@ import iotCert from '../assets/Npteliot.jpg'
 export const personalInfo = {
   name: 'Yeshwanth C',
   displayName: 'Yeshwanth C',
-  shortName: 'yeshwanth',
+  shortName: 'Yeshwanth C',
   role: 'Software Developer | Full Stack Developer | Cloud Computing Enthusiast',
   intro:
     'I am a software developer passionate about building practical digital solutions using modern technologies. I enjoy developing full-stack applications, exploring cloud computing and working on technology-driven projects.',

@@ -12,14 +12,34 @@ function ProjectPreview({ project, index }) {
             <i />
             <i />
           </span>
-          <span className="art-window-title">{project.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
+          <span className="art-window-title">
+            {project.title.split('–')[0].trim().toLowerCase().replace(/\s+/g, '-')}.app
+          </span>
         </div>
 
         {project.previewType === 'platform' && (
           <div className="art-body art-body-platform">
             <div className="art-mark">{project.mark}</div>
             <div className="art-metrics">
-              <div className="art-pill">Pathway Active</div>
+              <div className="art-pill">ATS Match &middot; Skill Gaps</div>
+              <div className="art-lines">
+                <i />
+                <i />
+              </div>
+            </div>
+            <div className="art-modules">
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+        )}
+
+        {project.previewType === 'agritech' && (
+          <div className="art-body art-body-platform">
+            <div className="art-mark art-mark-agri">{project.mark}</div>
+            <div className="art-metrics">
+              <div className="art-pill">Multilingual &middot; AI Assistant</div>
               <div className="art-lines">
                 <i />
                 <i />
@@ -75,12 +95,12 @@ function ProjectPreview({ project, index }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="section reveal">
+    <section id="projects" className="section section-alt reveal">
       <div className="container">
         <SectionHeading
-          index="04"
+          index="05"
           title="Selected projects"
-          description="Applications and systems I’ve engineered across full-stack web development and databases."
+          description="Full-stack web platforms, database systems, and software applications I’ve engineered."
         />
 
         <div className="projects-grid">
@@ -107,19 +127,35 @@ export function Projects() {
                   ))}
                 </div>
 
-                <div className="project-links">
-                  <a
-                    className="project-link"
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <GitHubIcon />
-                    <span>View on GitHub</span>
-                    <ArrowUpRightIcon />
-                  </a>
-                </div>
+                {(project.github || project.liveUrl) && (
+                  <div className="project-links">
+                    {project.github && (
+                      <a
+                        className="project-link"
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
+                      >
+                        <GitHubIcon />
+                        <span>GitHub Repository</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        className="project-link"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open live demo for ${project.title}`}
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -132,7 +168,7 @@ export function Projects() {
             target="_blank"
             rel="noreferrer"
           >
-            <span>Explore more repositories on GitHub</span>
+            <span>View GitHub Profile ({personalInfo.github.replace('https://', '')})</span>
             <ArrowUpRightIcon />
           </a>
         </div>

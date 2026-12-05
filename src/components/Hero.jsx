@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   DownloadIcon,
   GitHubIcon,
+  GlobeIcon,
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
@@ -16,26 +17,19 @@ export function Hero() {
       <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
       <div className="container hero-layout">
-        <div className="hero-copy">
+        <div className="hero-copy hero-enter">
           <div className="eyebrow-pill">
             <span className="status-dot" aria-hidden="true" />
             <span>{personalInfo.status}</span>
           </div>
 
-          <h1>
-            Building thoughtful digital{' '}
-            <span className="gradient-text">experiences.</span>
+          <h1 className="hero-name">
+            <span className="gradient-text">{personalInfo.name}</span>
           </h1>
 
-          <p className="hero-subtitle">
-            Hi, I&rsquo;m <strong>{personalInfo.name}</strong> &mdash;{' '}
-            {personalInfo.role}.
-          </p>
+          <p className="hero-subtitle">{personalInfo.role}</p>
 
-          <p className="hero-description">
-            I engineer user-focused web applications and explore the intersection of
-            full-stack development, cloud computing, and emerging AI technologies.
-          </p>
+          <p className="hero-description">{personalInfo.intro}</p>
 
           <div className="hero-specialties" aria-label="Technical specializations">
             {heroSpecialties.map((item) => (
@@ -47,12 +41,16 @@ export function Hero() {
 
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">
-              <span>View Projects</span>
+              <span>View My Work</span>
               <ArrowRightIcon />
             </a>
-            <a className="button button-secondary" href={personalInfo.resumeHref}>
+            <a
+              className="button button-secondary"
+              href={personalInfo.resumeHref}
+              download={personalInfo.resumeDownloadName}
+            >
               <DownloadIcon />
-              <span>Request Resume</span>
+              <span>Download Resume</span>
             </a>
           </div>
 
@@ -79,10 +77,19 @@ export function Hero() {
               <MailIcon />
               <span>Email</span>
             </a>
+            <a
+              href={personalInfo.portfolioUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Portfolio website"
+            >
+              <GlobeIcon />
+              <span>Portfolio</span>
+            </a>
           </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual hero-enter hero-enter-delay">
           <div className="dev-card" aria-label="Developer profile summary">
             <div className="dev-card-bar">
               <div className="dev-card-dots" aria-hidden="true">
@@ -96,28 +103,28 @@ export function Hero() {
             <div className="dev-card-body">
               <div className="dev-code-line">
                 <span className="code-key">const</span>{' '}
-                <span className="code-var">engineer</span> = {'{'}
+                <span className="code-var">developer</span> = {'{'}
               </div>
               <div className="dev-code-line dev-indent">
                 <span className="code-prop">name:</span>{' '}
-                <span className="code-str">&apos;{personalInfo.name}&apos;</span>,
+                <span className="code-str">&apos;{personalInfo.displayName}&apos;</span>,
               </div>
               <div className="dev-code-line dev-indent">
-                <span className="code-prop">location:</span>{' '}
-                <span className="code-str">&apos;{personalInfo.location}&apos;</span>,
+                <span className="code-prop">current:</span>{' '}
+                <span className="code-str">&apos;MCA (2026–Present)&apos;</span>,
               </div>
               <div className="dev-code-line dev-indent">
-                <span className="code-prop">education:</span>{' '}
-                <span className="code-str">&apos;MCA · BCA (8.48 CGPA)&apos;</span>,
+                <span className="code-prop">completed:</span>{' '}
+                <span className="code-str">&apos;BCA Cloud · 8.48 CGPA&apos;</span>,
               </div>
               <div className="dev-code-line dev-indent">
                 <span className="code-prop">stack:</span> [
-                <span className="code-str">&apos;React&apos;</span>,{' '}
-                <span className="code-str">&apos;Node.js&apos;</span>,{' '}
+                <span className="code-str">&apos;MERN&apos;</span>,{' '}
+                <span className="code-str">&apos;Java&apos;</span>,{' '}
                 <span className="code-str">&apos;Cloud&apos;</span>],
               </div>
               <div className="dev-code-line dev-indent">
-                <span className="code-prop">available:</span>{' '}
+                <span className="code-prop">openToWork:</span>{' '}
                 <span className="code-bool">true</span>,
               </div>
               <div className="dev-code-line">{'}'}</div>

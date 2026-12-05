@@ -10,9 +10,9 @@ export function About() {
         <div className="about-layout">
           <div className="about-sidebar">
             <p className="about-lead">
-              Curious by nature.
+              Engineering practical software.
               <br />
-              <span className="muted">Developer by choice.</span>
+              <span className="muted">Grounded in craft &amp; curiosity.</span>
             </p>
             <div className="about-facts">
               {aboutFacts.map((fact) => (
@@ -26,25 +26,23 @@ export function About() {
 
           <div className="about-copy">
             <p>
-              I am <strong>Yeshwanth C</strong>, currently pursuing my Master of
-              Computer Applications (<strong>MCA</strong>) at{' '}
-              <strong>East Point College of Higher Education</strong>, Bengaluru. I
-              completed my Bachelor of Computer Applications specializing in{' '}
-              <strong>8.48 CGPA</strong>. Driven by a deep interest in full-stack
-              engineering and artificial intelligence, I focus on building scalable,
-              user-centric web applications using modern technologies such as React.js,
-              Node.js, and MongoDB.
+              I am <strong>Yeshwanth C</strong>, a Master of Computer Applications (
+              <strong>MCA</strong>) student at{' '}
+              <strong>East Point College of Higher Education</strong>, Bengaluru. In
+              2026, I completed my Bachelor of Computer Applications specializing in{' '}
+              <strong>Cloud Computing</strong> at CMR University with an{' '}
+              <strong>8.48 CGPA</strong>.
             </p>
             <p>
-              My technical foundation is complemented by hands-on experience in cloud
-              fundamentals, RESTful APIs, and a growing expertise in AI-driven
-              solutions. I enjoy turning complex problems into clean, maintainable
-              interfaces and reliable backend services.
+              Through my Full Stack Developer internship at{' '}
+              <strong>Eduphoenix Solutions Pvt Ltd</strong>, I gained hands-on
+              experience engineering React.js interfaces, Node.js and RESTful backend
+              APIs, and database-driven web applications within agile workflows.
             </p>
             <p>
-              As a proactive problem-solver committed to continuous learning and
-              engineering craft, I am eager to contribute to impactful software
-              products in collaborative, fast-paced engineering teams.
+              My core interests lie in software engineering, full-stack architecture,
+              cloud computing, and applied AI—focused on building clean, reliable, and
+              accessible digital solutions.
             </p>
           </div>
         </div>

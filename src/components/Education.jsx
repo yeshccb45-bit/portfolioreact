@@ -6,20 +6,33 @@ export function Education() {
     <section id="education" className="section section-alt reveal">
       <div className="container">
         <SectionHeading
-          index="05"
-          title="Education & beyond"
-          description="The academic foundations behind my work and the community experiences that shape it."
+          index="03"
+          title="Education"
+          description="Academic qualifications in computer applications and cloud computing."
         />
 
         <div className="education-layout">
           <div className="education-list">
             {educationList.map((item) => (
-              <article className="education-item" key={item.title}>
+              <article
+                className={`education-item ${item.isCurrent ? 'education-current' : ''}`}
+                key={item.title}
+              >
                 <span className="timeline-marker" aria-hidden="true" />
-                <div className="education-period">{item.period}</div>
+                <div className="education-period">
+                  <span>{item.period}</span>
+                  {item.status && (
+                    <span
+                      className={`education-status-pill ${
+                        item.isCurrent ? 'status-active' : 'status-completed'
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  )}
+                </div>
                 <div className="education-description">
                   <h3>{item.title}</h3>
-                  {item.detail && <p className="education-detail">{item.detail}</p>}
                   <p className="education-institution">{item.institution}</p>
                   {item.result && <span className="education-result">{item.result}</span>}
                 </div>

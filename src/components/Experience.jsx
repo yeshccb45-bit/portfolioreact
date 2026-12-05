@@ -3,12 +3,12 @@ import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
   return (
-    <section id="experience" className="section section-alt reveal">
+    <section id="experience" className="section reveal">
       <div className="container">
         <SectionHeading
-          index="03"
+          index="06"
           title="Experience"
-          description="Learning by building, collaborating, and shipping production-ready work."
+          description="Practical software engineering through internship collaboration and delivery."
         />
 
         <div className="experience-timeline">

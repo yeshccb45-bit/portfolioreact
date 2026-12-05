@@ -3,9 +3,12 @@ import internshipCert from '../assets/internship.jpg'
 import iotCert from '../assets/Npteliot.jpg'
 
 export const personalInfo = {
-  name: 'Yeshwanth C',
+  name: 'YESHWANTH C',
+  displayName: 'Yeshwanth C',
   shortName: 'yeshwanth',
-  role: 'Full Stack Web Developer & Cloud Enthusiast',
+  role: 'Software Developer | Full Stack Developer | Cloud Computing Enthusiast',
+  intro:
+    'I am a software developer passionate about building practical digital solutions using modern technologies. I enjoy developing full-stack applications, exploring cloud computing and working on technology-driven projects.',
   location: 'Bengaluru, India',
   coordinates: '12°58′ N · 77°35′ E',
   status: 'OPEN TO OPPORTUNITIES',
@@ -13,145 +16,158 @@ export const personalInfo = {
   phone: '+91 6366704266',
   phoneHref: 'tel:+916366704266',
   github: 'https://github.com/yeshccb45-bit',
-  linkedin: 'https://www.linkedin.com/in/yeshwanth-c1270/',
-  resumeHref: 'mailto:yeshccb45@gmail.com?subject=Resume%20request',
+  linkedin: 'https://linkedin.com/in/yeshwanth-c1270',
+  portfolioUrl: 'https://myportfolio-yesh1270.vercel.app',
+  resumeHref: '/resume.pdf',
+  resumeDownloadName: 'Yeshwanth_C_Resume.pdf',
 }
 
 export const navigation = [
+  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const heroSpecialties = [
   'Full-Stack Development',
   'Cloud Computing',
+  'MERN Stack',
   'Artificial Intelligence',
 ]
 
 export const aboutFacts = [
-  { value: '8.48', label: 'BCA CGPA' },
-  { value: 'MCA', label: 'East Point College' },
-  { value: '120+', label: 'Community & Intern Hours' },
+  { value: 'MCA', label: 'Currently Pursuing (2026–Present)' },
+  { value: '8.48', label: 'BCA Cloud Computing CGPA' },
+  { value: '1st', label: 'Tech Folks 2026 Hackathon' },
 ]
 
 export const skillCategories = [
   {
     number: '01',
-    title: 'Programming Languages',
+    title: 'Programming',
     iconKey: 'code',
-    skills: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'PHP'],
+    skills: ['C', 'C++', 'Java', 'Python'],
   },
   {
     number: '02',
-    title: 'Frontend Development',
+    title: 'Web Development',
     iconKey: 'layout',
-    skills: ['HTML', 'CSS', 'React.js', 'Next.js'],
+    skills: ['HTML', 'CSS', 'JavaScript', 'PHP'],
   },
   {
     number: '03',
-    title: 'Backend Development',
+    title: 'Frameworks',
     iconKey: 'server',
-    skills: ['Node.js', 'Express.js', 'PHP', 'REST APIs'],
+    skills: ['React.js', 'Node.js', 'Express.js'],
   },
   {
     number: '04',
     title: 'Databases',
     iconKey: 'database',
-    skills: ['SQL', 'PostgreSQL', 'MongoDB', 'MySQL', 'DBMS'],
+    skills: ['MySQL', 'MongoDB'],
   },
   {
     number: '05',
-    title: 'Cloud Computing',
+    title: 'Cloud',
     iconKey: 'cloud',
-    skills: ['AWS (Basic)', 'Cloud Fundamentals', 'IoT Architecture', 'Sensors'],
+    skills: ['AWS (Basic)', 'Cloud Computing'],
   },
   {
     number: '06',
-    title: 'Developer Tools',
-    iconKey: 'terminal',
-    skills: ['Vite', 'Command Line', 'Deployment Basics'],
+    title: 'IoT',
+    iconKey: 'sparkles',
+    skills: ['IoT Architecture', 'Sensors'],
   },
   {
     number: '07',
-    title: 'AI & Emerging Tech',
-    iconKey: 'sparkles',
-    skills: ['Artificial Intelligence', 'Machine Learning', 'Neural Networks'],
+    title: 'Developer Tools',
+    iconKey: 'terminal',
+    skills: ['Git', 'GitHub', 'VS Code', 'Antigravity'],
   },
   {
     number: '08',
-    title: 'Ways of Working',
+    title: 'Soft Skills',
     iconKey: 'users',
     skills: [
-      'Time Management',
-      'Communication',
-      'Team Collaboration',
       'Problem Solving',
-      'Adaptability',
+      'Analytical Thinking',
+      'Teamwork',
+      'Communication',
+      'Time Management',
+      'Attention to Detail',
     ],
   },
 ]
 
 export const experiences = [
   {
-    period: 'JUN — AUG 2025',
+    period: 'JUNE 2025 — AUGUST 2025',
     status: 'INTERNSHIP',
     role: 'Full Stack Developer Intern',
     company: 'Eduphoenix Solutions Pvt Ltd',
     description:
-      'Built web application features and worked across the frontend and backend in a collaborative agile environment.',
+      'Engineered and deployed responsive full-stack web applications in an agile development environment across frontend, backend, APIs, and databases.',
     highlights: [
-      'Developed web applications using React.js and Node.js.',
-      'Built a hotel booking system with frontend–backend integration.',
-      'Collaborated with the team through code reviews and agile workflows.',
-      'Worked with APIs, databases, and deployment basics.',
+      'Developed responsive web applications using React.js and Node.js.',
+      'Architected and implemented a full-stack hotel booking system with frontend–backend integration.',
+      'Designed and integrated RESTful APIs with database management for reliable data processing.',
+      'Collaborated with the team using Git and GitHub through code reviews and agile workflows.',
     ],
-    tags: ['React.js', 'Node.js', 'APIs', 'MongoDB'],
+    tags: ['React.js', 'Node.js', 'RESTful APIs', 'MongoDB', 'Git & GitHub'],
   },
 ]
 
 export const projects = [
   {
-    title: 'SkillMorph',
-    kind: 'Learning Platform',
+    title: 'SkillMorph – Resume & Career Alignment System',
+    kind: 'MERN Stack Application',
     description:
-      'A professional platform designed to empower users with skill-building pathways. Features a modern UI, roadmap tracking, and production-ready architecture.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Vite'],
+      'A MERN stack application for resume analysis and job matching using keyword extraction. Features ATS scoring against job descriptions, skill gap identification, and an actionable career insights dashboard.',
+    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
     mark: 'SM',
     featured: true,
-    github: 'https://github.com/yeshccb45-bit',
     previewType: 'platform',
   },
   {
-    title: 'CMR VibeWaves',
-    kind: 'Live Broadcasting',
+    title: 'KrishiMitra – Multilingual Agri-Tech Platform',
+    kind: 'Full-Stack Agriculture Platform',
     description:
-      'A dynamic web-based live broadcasting portal designed for real-time streaming and interaction. Features user registration and content management.',
+      'A full-stack agriculture platform enabling direct farmer-to-consumer marketplace trade, multilingual support, equipment sharing, price alerts, and an AI-powered farming assistant.',
+    tags: ['React.js', 'Node.js', 'MongoDB', 'AI Assistant'],
+    mark: 'KM',
+    featured: false,
+    previewType: 'agritech',
+  },
+  {
+    title: 'CMR VibeWaves',
+    kind: 'Live Broadcasting Portal',
+    description:
+      'A dynamic web-based live broadcasting portal designed for real-time streaming and interaction, featuring user registration and content management.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     mark: 'VW',
     featured: false,
-    github: 'https://github.com/yeshccb45-bit',
     previewType: 'broadcast',
   },
   {
     title: 'Bank Management System',
     kind: 'Command-Line Application',
     description:
-      'A command-line application for managing core banking operations. Implements account creation, transactions, and record management with MySQL.',
-    tags: ['JavaScript', 'PHP', 'MySQL CLI', 'CLI'],
+      'A command-line application for managing core banking operations including account creation, transactions, and record management backed by MySQL.',
+    tags: ['JavaScript', 'PHP', 'MySQL CLI'],
     mark: 'BK',
     featured: false,
-    github: 'https://github.com/yeshccb45-bit',
     previewType: 'cli',
   },
   {
     title: 'Access Control System',
-    kind: 'Java Application',
+    kind: 'Java Mini Project',
     description:
-      'A Java mini-project implementing structured access control logic, role verification, and permission handling.',
+      'A Java application implementing structured access control logic, role verification, and permission management.',
     tags: ['Java', 'OOP', 'Access Control'],
     mark: 'AC',
     featured: false,
@@ -162,48 +178,52 @@ export const projects = [
 
 export const educationList = [
   {
-    period: 'PRESENT',
+    period: '2026 — PRESENT',
+    status: 'Currently Pursuing',
     title: 'Master of Computer Applications (MCA)',
-    detail: 'Currently Pursuing',
     institution: 'East Point College of Higher Education, Bengaluru',
+    isCurrent: true,
   },
   {
-    period: 'JUL 2023 — 2026',
-    title: 'Bachelor of Computer Applications',
-    detail: 'Specialization in Cloud Computing',
+    period: '2023 — 2026',
+    status: 'Completed',
+    title: 'Bachelor of Computer Applications (Cloud Computing)',
     institution: 'CMR University, Bengaluru',
     result: 'CGPA: 8.48',
   },
   {
     period: 'JUN 2021 — APR 2023',
+    status: 'Completed',
     title: 'Pre-University College (PCMC)',
     institution: 'Indranagar Composite PU College, Bengaluru',
+    result: '87%',
   },
   {
     period: 'JUN 2020 — APR 2021',
+    status: 'Completed',
     title: 'High School · 10th Standard',
     institution: "St Joseph's Indian High School, Bengaluru",
   },
 ]
 
 export const communityInfo = {
-  eyebrow: 'LEARNING & COMMUNITY',
+  eyebrow: 'COMMUNITY & LANGUAGES',
   heading: 'Always in progress.',
   description:
-    'From AI workshops and IoT study to giving back in my community, I believe the best learning happens by staying curious and getting involved.',
+    'Alongside academic coursework and hackathons, I actively participate in community service, technical workshops, and collaborative engineering.',
   hours: '120',
   hoursDetail: 'hours total: 90 community service + 30 community internship',
   languages: ['English', 'Hindi', 'Telugu', 'Tamil', 'Kannada'],
 }
 
-export const certifications = [
+export const achievementsAndCerts = [
   {
-    image: aiCert,
-    title: 'AI Workshop Participation',
-    issuer: 'Organized by Be10x',
-    year: '2025',
+    title: '1st Prize – SSCS Tech Folks 2026 Hackathon',
+    issuer: 'CMR University',
+    year: '2026',
+    badge: 'HACKATHON WINNER',
     description:
-      'Gained hands-on experience in Artificial Intelligence concepts, including machine learning and neural networks. Collaborated with peers on real-world AI projects.',
+      'Awarded 1st Prize at the SSCS Tech Folks 2026 Hackathon hosted by CMR University for building and presenting a practical technology solution.',
   },
   {
     image: internshipCert,
@@ -211,7 +231,15 @@ export const certifications = [
     issuer: 'Eduphoenix Solutions Pvt Ltd',
     year: '2025',
     description:
-      'Completed a professional internship focusing on web application development using React, Node.js, and MongoDB. Contributed to live client projects.',
+      'Completed a professional internship focusing on web application development using React.js, Node.js, and MongoDB.',
+  },
+  {
+    image: aiCert,
+    title: 'AI Workshop',
+    issuer: 'Be10x',
+    year: '2025',
+    description:
+      'Hands-on workshop covering Artificial Intelligence workflows, machine learning fundamentals, and applied AI tools.',
   },
   {
     image: iotCert,

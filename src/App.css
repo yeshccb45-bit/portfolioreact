@@ -92,11 +92,11 @@
 }
 
 .nav-panel {
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  gap: clamp(0.85rem, 2vw, 2rem);
 }
 
 .nav-links {
-  gap: clamp(0.85rem, 2vw, 1.75rem);
+  gap: clamp(0.65rem, 1.4vw, 1.35rem);
   list-style: none;
 }
 
@@ -106,8 +106,9 @@
   align-items: center;
   padding: 0.5rem 0;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -312,6 +313,35 @@
   pointer-events: none;
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay {
+  animation-delay: 140ms;
+}
+
 .hero-glow-one {
   top: 2%;
   right: 8%;
@@ -319,6 +349,7 @@
   height: 28rem;
   background: radial-gradient(circle, var(--accent-primary), var(--accent-violet));
   opacity: 0.16;
+  animation: ambientPulse 11s ease-in-out infinite;
 }
 
 .hero-glow-two {
@@ -328,6 +359,7 @@
   height: 22rem;
   background: var(--accent-secondary);
   opacity: 0.1;
+  animation: ambientPulse 14s ease-in-out infinite reverse;
 }
 
 .hero-layout {
@@ -342,13 +374,13 @@
   max-width: 660px;
 }
 
-.hero h1 {
-  margin: 1.35rem 0 1.1rem;
+.hero-name {
+  margin: 1.25rem 0 0.85rem;
   font-family: var(--font-display);
   font-size: var(--fs-h1);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.06;
+  line-height: 1.04;
 }
 
 .hero-subtitle {
@@ -725,12 +757,110 @@
 }
 
 /* ==========================================================================
+   Resume Section
+   ========================================================================== */
+
+.resume-showcase {
+  overflow: hidden;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+}
+
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.resume-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.resume-icon-box {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+  border-radius: var(--radius-sm);
+}
+
+.resume-icon-box svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.resume-file-title {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.resume-file-meta {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.resume-viewer-frame {
+  width: 100%;
+  height: clamp(460px, 72vh, 840px);
+  background: var(--cert-bg);
+}
+
+.resume-pdf-object {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.resume-fallback {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.resume-fallback p {
+  max-width: 44ch;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
    Skills Section
    ========================================================================== */
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -905,7 +1035,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -968,6 +1098,15 @@
 .project-art-4 {
   background: radial-gradient(circle at 30% 25%, rgba(139, 92, 246, 0.2), transparent 65%),
     var(--bg-secondary);
+}
+
+.project-art-5 {
+  background: radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.22), transparent 65%),
+    var(--bg-secondary);
+}
+
+.art-mark-agri {
+  background: linear-gradient(135deg, #059669, #10B981);
 }
 
 .art-window {
@@ -1292,12 +1431,37 @@
 }
 
 .education-period {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
   padding-top: 0.1rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
   line-height: 1.5;
+}
+
+.education-status-pill {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.status-active {
+  color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+  border: 1px solid var(--border-accent);
+}
+
+.status-completed {
+  color: var(--text-secondary);
+  background: var(--tag-bg);
+  border: 1px solid var(--border-subtle);
 }
 
 .education-description h3 {
@@ -1424,8 +1588,49 @@
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cert-award-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 185px;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), transparent 70%),
+    var(--cert-bg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cert-award-icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+}
+
+.cert-award-icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.cert-award-badge {
+  padding: 0.25rem 0.7rem;
+  color: var(--accent-primary-text);
+  background: var(--accent-primary-soft);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .cert-card {
@@ -1730,15 +1935,11 @@
    Responsive Breakpoints (1024px, 768px, 480px)
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .skills-grid,
   .cert-grid,
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cert-card:last-child {
-    grid-column: span 2;
   }
 
   .project-featured {
@@ -1752,7 +1953,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .menu-toggle {
     display: flex;
     width: 2.75rem;
@@ -1876,14 +2077,10 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .skills-grid,
   .cert-grid {
     grid-template-columns: 1fr;
-  }
-
-  .cert-card:last-child {
-    grid-column: auto;
   }
 
   .about-facts {
@@ -1891,7 +2088,12 @@
   }
 
   .hero-actions .button,
-  .contact-actions .button {
+  .contact-actions .button,
+  .resume-actions .button {
+    width: 100%;
+  }
+
+  .resume-actions {
     width: 100%;
   }
 

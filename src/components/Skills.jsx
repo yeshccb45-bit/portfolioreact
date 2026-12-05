@@ -7,9 +7,9 @@ export function Skills() {
     <section id="skills" className="section reveal">
       <div className="container">
         <SectionHeading
-          index="02"
-          title="Tools of the trade"
-          description="A structured toolkit built through coursework, internships, hands-on projects, and continuous exploration."
+          index="04"
+          title="Technical skills"
+          description="Languages, frameworks, databases, cloud, IoT, and developer tools."
         />
 
         <div className="skills-grid">

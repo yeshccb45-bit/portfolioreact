@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { certifications } from '../data/portfolioData'
-import { CloseIcon } from './Icons'
+import { achievementsAndCerts } from '../data/portfolioData'
+import { CloseIcon, TrophyIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Certifications() {
@@ -16,37 +16,46 @@ export function Certifications() {
   }, [selectedCert])
 
   return (
-    <section id="certifications" className="section reveal">
+    <section id="certifications" className="section section-alt reveal">
       <div className="container">
         <SectionHeading
-          index="06"
-          title="Certifications & workshops"
-          description="Verified credentials and hands-on workshops complementing my academic journey."
+          index="07"
+          title="Achievements & certifications"
+          description="Recognitions, internships, and technical credentials."
         />
 
         <div className="cert-grid">
-          {certifications.map((cert) => (
-            <article className="cert-card" key={cert.title}>
-              <button
-                type="button"
-                className="cert-image-button"
-                onClick={() => setSelectedCert(cert)}
-                aria-label={`Inspect ${cert.title} certificate`}
-              >
-                <img
-                  src={cert.image}
-                  alt={`${cert.title} certificate`}
-                  className="cert-img"
-                  loading="lazy"
-                />
-                <span className="cert-zoom-hint">View</span>
-              </button>
+          {achievementsAndCerts.map((item) => (
+            <article className="cert-card" key={item.title}>
+              {item.image ? (
+                <button
+                  type="button"
+                  className="cert-image-button"
+                  onClick={() => setSelectedCert(item)}
+                  aria-label={`Inspect ${item.title} certificate`}
+                >
+                  <img
+                    src={item.image}
+                    alt={`${item.title} certificate`}
+                    className="cert-img"
+                    loading="lazy"
+                  />
+                  <span className="cert-zoom-hint">View</span>
+                </button>
+              ) : (
+                <div className="cert-award-banner" aria-hidden="true">
+                  <span className="cert-award-icon">
+                    <TrophyIcon />
+                  </span>
+                  <span className="cert-award-badge">{item.badge}</span>
+                </div>
+              )}
 
               <div className="cert-content">
-                <span className="cert-year">{cert.year}</span>
-                <h3>{cert.title}</h3>
-                <p className="cert-issuer">{cert.issuer}</p>
-                <p className="cert-description">{cert.description}</p>
+                <span className="cert-year">{item.year}</span>
+                <h3>{item.title}</h3>
+                <p className="cert-issuer">{item.issuer}</p>
+                <p className="cert-description">{item.description}</p>
               </div>
             </article>
           ))}

@@ -5,6 +5,7 @@ import {
   CheckIcon,
   CopyIcon,
   GitHubIcon,
+  GlobeIcon,
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
@@ -30,18 +31,17 @@ export function Contact() {
           <div className="contact-copy">
             <div className="eyebrow-pill">
               <span className="status-dot" aria-hidden="true" />
-              <span>HAVE A PROJECT OR ROLE IN MIND?</span>
+              <span>GET IN TOUCH</span>
             </div>
 
             <h2>
-              Let&rsquo;s build{' '}
-              <span className="gradient-text">something meaningful.</span>
+              Have an idea or opportunity?{' '}
+              <span className="gradient-text">Let&rsquo;s build something meaningful.</span>
             </h2>
 
             <p>
-              I&rsquo;m open to full-stack development internships, entry-level
-              software engineering roles, and collaborative projects. Feel free to
-              reach out directly.
+              I&rsquo;m open to software developer roles, full-stack engineering
+              internships, and collaborative technology projects.
             </p>
 
             <div className="contact-actions">
@@ -76,6 +76,13 @@ export function Contact() {
               href={personalInfo.phoneHref}
             />
             <ContactItem
+              icon={<GitHubIcon />}
+              label="GITHUB"
+              value="github.com/yeshccb45-bit"
+              href={personalInfo.github}
+              external
+            />
+            <ContactItem
               icon={<LinkedInIcon />}
               label="LINKEDIN"
               value="linkedin.com/in/yeshwanth-c1270"
@@ -83,10 +90,10 @@ export function Contact() {
               external
             />
             <ContactItem
-              icon={<GitHubIcon />}
-              label="GITHUB"
-              value="github.com/yeshccb45-bit"
-              href={personalInfo.github}
+              icon={<GlobeIcon />}
+              label="PORTFOLIO"
+              value="myportfolio-yesh1270.vercel.app"
+              href={personalInfo.portfolioUrl}
               external
             />
           </div>

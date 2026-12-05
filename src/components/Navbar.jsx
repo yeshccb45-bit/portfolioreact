@@ -84,6 +84,7 @@ export function Navbar({ activeSection, theme, toggleTheme, isMenuOpen, setIsMen
               <a
                 className="nav-resume"
                 href={personalInfo.resumeHref}
+                download={personalInfo.resumeDownloadName}
                 onClick={closeMenu}
               >
                 <DownloadIcon />

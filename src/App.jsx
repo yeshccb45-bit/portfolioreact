@@ -9,6 +9,7 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
+import { Resume } from './components/Resume'
 import { Skills } from './components/Skills'
 
 function getInitialTheme() {
@@ -97,10 +98,11 @@ function App() {
       <main id="main-content">
         <Hero />
         <About />
-        <Skills />
-        <Experience />
-        <Projects />
+        <Resume />
         <Education />
+        <Skills />
+        <Projects />
+        <Experience />
         <Certifications />
         <Contact />
       </main>

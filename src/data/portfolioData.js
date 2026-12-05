@@ -126,6 +126,7 @@ export const projects = [
   {
     title: 'SkillMorph – Resume & Career Alignment System',
     kind: 'MERN Stack Application',
+    category: 'fullstack',
     description:
       'A MERN stack application for resume analysis and job matching using keyword extraction. Features ATS scoring against job descriptions, skill gap identification, and an actionable career insights dashboard.',
     tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
@@ -136,6 +137,7 @@ export const projects = [
   {
     title: 'KrishiMitra – Multilingual Agri-Tech Platform',
     kind: 'Full-Stack Agriculture Platform',
+    category: 'fullstack',
     description:
       'A full-stack agriculture platform enabling direct farmer-to-consumer marketplace trade, multilingual support, equipment sharing, price alerts, and an AI-powered farming assistant.',
     tags: ['React.js', 'Node.js', 'MongoDB', 'AI Assistant'],
@@ -146,6 +148,7 @@ export const projects = [
   {
     title: 'CMR VibeWaves',
     kind: 'Live Broadcasting Portal',
+    category: 'web',
     description:
       'A dynamic web-based live broadcasting portal designed for real-time streaming and interaction, featuring user registration and content management.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
@@ -156,6 +159,7 @@ export const projects = [
   {
     title: 'Bank Management System',
     kind: 'Command-Line Application',
+    category: 'systems',
     description:
       'A command-line application for managing core banking operations including account creation, transactions, and record management backed by MySQL.',
     tags: ['JavaScript', 'PHP', 'MySQL CLI'],
@@ -166,6 +170,7 @@ export const projects = [
   {
     title: 'Access Control System',
     kind: 'Java Mini Project',
+    category: 'systems',
     description:
       'A Java application implementing structured access control logic, role verification, and permission management.',
     tags: ['Java', 'OOP', 'Access Control'],

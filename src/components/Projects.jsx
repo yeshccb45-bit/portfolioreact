@@ -1,6 +1,14 @@
+import { useState } from 'react'
 import { personalInfo, projects } from '../data/portfolioData'
 import { ArrowUpRightIcon, GitHubIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
+
+const filterOptions = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'fullstack', label: 'MERN & AI' },
+  { id: 'web', label: 'Web & PHP' },
+  { id: 'systems', label: 'Java & CLI' },
+]
 
 function ProjectPreview({ project, index }) {
   return (
@@ -94,6 +102,13 @@ function ProjectPreview({ project, index }) {
 }
 
 export function Projects() {
+  const [activeFilter, setActiveFilter] = useState('all')
+
+  const filteredProjects =
+    activeFilter === 'all'
+      ? projects
+      : projects.filter((project) => project.category === activeFilter)
+
   return (
     <section id="projects" className="section section-alt reveal">
       <div className="container">
@@ -103,10 +118,35 @@ export function Projects() {
           description="Full-stack web platforms, database systems, and software applications I’ve engineered."
         />
 
+        <div className="project-filters" role="tablist" aria-label="Filter projects by category">
+          {filterOptions.map((option) => {
+            const count =
+              option.id === 'all'
+                ? projects.length
+                : projects.filter((p) => p.category === option.id).length
+            const isActive = activeFilter === option.id
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`filter-pill ${isActive ? 'active' : ''}`}
+                onClick={() => setActiveFilter(option.id)}
+              >
+                <span>{option.label}</span>
+                <span className="filter-count">{count}</span>
+              </button>
+            )
+          })}
+        </div>
+
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <article
-              className={`project-card ${project.featured ? 'project-featured' : ''}`}
+              className={`project-card project-card-animate ${
+                project.featured && activeFilter === 'all' ? 'project-featured' : ''
+              }`}
               key={project.title}
             >
               <ProjectPreview project={project} index={index} />

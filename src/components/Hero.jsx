@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { heroSpecialties, personalInfo } from '../data/portfolioData'
 import {
   ArrowRightIcon,
@@ -10,16 +11,35 @@ import {
 } from './Icons'
 
 export function Hero() {
+  const heroRef = useRef(null)
+
+  const handlePointerMove = (event) => {
+    const node = heroRef.current
+    if (!node) return
+    const rect = node.getBoundingClientRect()
+    const x = ((event.clientX - rect.left) / rect.width) * 100
+    const y = ((event.clientY - rect.top) / rect.height) * 100
+    node.style.setProperty('--mx', `${x.toFixed(1)}%`)
+    node.style.setProperty('--my', `${y.toFixed(1)}%`)
+  }
+
   return (
-    <section id="home" className="hero" aria-label="Introduction">
+    <section
+      id="home"
+      ref={heroRef}
+      className="hero"
+      aria-label="Introduction"
+      onPointerMove={handlePointerMove}
+    >
       <div className="hero-bg-grid" aria-hidden="true" />
+      <div className="hero-spotlight" aria-hidden="true" />
       <div className="hero-glow hero-glow-one" aria-hidden="true" />
       <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
       <div className="container hero-layout">
         <div className="hero-copy hero-enter">
           <div className="eyebrow-pill">
-            <span className="status-dot" aria-hidden="true" />
+            <span className="status-dot status-dot-pulse" aria-hidden="true" />
             <span>{personalInfo.status}</span>
           </div>
 
@@ -40,7 +60,7 @@ export function Hero() {
           </div>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
+            <a className="button button-primary button-sheen" href="#projects">
               <span>View My Work</span>
               <ArrowRightIcon />
             </a>
@@ -91,6 +111,7 @@ export function Hero() {
 
         <div className="hero-visual hero-enter hero-enter-delay">
           <div className="dev-card" aria-label="Developer profile summary">
+            <div className="dev-scan-beam" aria-hidden="true" />
             <div className="dev-card-bar">
               <div className="dev-card-dots" aria-hidden="true">
                 <span />
@@ -98,6 +119,9 @@ export function Hero() {
                 <span />
               </div>
               <span className="dev-card-filename">developer.config.ts</span>
+              <span className="dev-card-live">
+                <i aria-hidden="true" /> ACTIVE
+              </span>
             </div>
 
             <div className="dev-card-body">
@@ -127,7 +151,10 @@ export function Hero() {
                 <span className="code-prop">openToWork:</span>{' '}
                 <span className="code-bool">true</span>,
               </div>
-              <div className="dev-code-line">{'}'}</div>
+              <div className="dev-code-line">
+                {'}'}
+                <span className="dev-cursor" aria-hidden="true" />
+              </div>
             </div>
 
             <div className="dev-card-footer">

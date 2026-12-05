@@ -85,7 +85,7 @@ export function Contact() {
             <ContactItem
               icon={<GitHubIcon />}
               label="GITHUB"
-              value="github.com/yeshwanthc-1270"
+              value="github.com/yeshccb45-bit"
               href={personalInfo.github}
               external
             />

@@ -12,7 +12,7 @@ export const personalInfo = {
   email: 'yeshccb45@gmail.com',
   phone: '+91 6366704266',
   phoneHref: 'tel:+916366704266',
-  github: 'https://github.com/yeshwanthc-1270',
+  github: 'https://github.com/yeshccb45-bit',
   linkedin: 'https://www.linkedin.com/in/yeshwanth-c1270/',
   resumeHref: 'mailto:yeshccb45@gmail.com?subject=Resume%20request',
 }
@@ -34,7 +34,7 @@ export const heroSpecialties = [
 
 export const aboutFacts = [
   { value: '8.48', label: 'BCA CGPA' },
-  { value: 'Masters', label: 'East Point College' },
+  { value: 'MCA', label: 'East Point College' },
   { value: '120+', label: 'Community & Intern Hours' },
 ]
 
@@ -43,7 +43,7 @@ export const skillCategories = [
     number: '01',
     title: 'Programming Languages',
     iconKey: 'code',
-    skills: ['C', 'C++', 'Java', 'JavaScript', 'PHP'],
+    skills: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'PHP'],
   },
   {
     number: '02',
@@ -122,7 +122,7 @@ export const projects = [
     tags: ['React', 'Node.js', 'MongoDB', 'Vite'],
     mark: 'SM',
     featured: true,
-    github: 'https://github.com/yeshwanthc-1270',
+    github: 'https://github.com/yeshccb45-bit',
     previewType: 'platform',
   },
   {
@@ -133,7 +133,7 @@ export const projects = [
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     mark: 'VW',
     featured: false,
-    github: 'https://github.com/yeshwanthc-1270',
+    github: 'https://github.com/yeshccb45-bit',
     previewType: 'broadcast',
   },
   {
@@ -144,15 +144,26 @@ export const projects = [
     tags: ['JavaScript', 'PHP', 'MySQL CLI', 'CLI'],
     mark: 'BK',
     featured: false,
-    github: 'https://github.com/yeshwanthc-1270',
+    github: 'https://github.com/yeshccb45-bit',
     previewType: 'cli',
+  },
+  {
+    title: 'Access Control System',
+    kind: 'Java Application',
+    description:
+      'A Java mini-project implementing structured access control logic, role verification, and permission handling.',
+    tags: ['Java', 'OOP', 'Access Control'],
+    mark: 'AC',
+    featured: false,
+    github: 'https://github.com/yeshccb45-bit/access-control-mini-project',
+    previewType: 'security',
   },
 ]
 
 export const educationList = [
   {
     period: 'PRESENT',
-    title: "Master's Degree",
+    title: 'Master of Computer Applications (MCA)',
     detail: 'Currently Pursuing',
     institution: 'East Point College of Higher Education, Bengaluru',
   },

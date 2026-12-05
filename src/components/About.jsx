@@ -26,10 +26,10 @@ export function About() {
 
           <div className="about-copy">
             <p>
-              I am <strong>Yeshwanth C</strong>, currently pursuing my Master&rsquo;s
-              degree at <strong>East Point College of Higher Education</strong>,
-              Bengaluru. I completed my Bachelor of Computer Applications specializing
-              in <strong>Cloud Computing</strong> from CMR University with an{' '}
+              I am <strong>Yeshwanth C</strong>, currently pursuing my Master of
+              Computer Applications (<strong>MCA</strong>) at{' '}
+              <strong>East Point College of Higher Education</strong>, Bengaluru. I
+              completed my Bachelor of Computer Applications specializing in{' '}
               <strong>8.48 CGPA</strong>. Driven by a deep interest in full-stack
               engineering and artificial intelligence, I focus on building scalable,
               user-centric web applications using modern technologies such as React.js,

@@ -108,7 +108,7 @@ export function Hero() {
               </div>
               <div className="dev-code-line dev-indent">
                 <span className="code-prop">education:</span>{' '}
-                <span className="code-str">&apos;Master&rsquo;s · BCA (8.48 CGPA)&apos;</span>,
+                <span className="code-str">&apos;MCA · BCA (8.48 CGPA)&apos;</span>,
               </div>
               <div className="dev-code-line dev-indent">
                 <span className="code-prop">stack:</span> [

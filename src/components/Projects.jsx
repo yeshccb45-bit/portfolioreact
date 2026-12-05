@@ -57,6 +57,16 @@ function ProjectPreview({ project, index }) {
             <div className="cli-line cli-success">accounts.verified: OK</div>
           </div>
         )}
+
+        {project.previewType === 'security' && (
+          <div className="art-body art-body-cli">
+            <div className="cli-line">
+              <span className="cli-prompt">&gt;</span> AccessControl.verify(role)
+            </div>
+            <div className="cli-line cli-muted">policy: RBAC_ENABLED</div>
+            <div className="cli-line cli-success">status: ACCESS_GRANTED</div>
+          </div>
+        )}
       </div>
       <span className="project-index">0{index + 1}</span>
     </div>

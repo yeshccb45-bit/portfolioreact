@@ -3,7 +3,7 @@ import internshipCert from '../assets/internship.jpg'
 import iotCert from '../assets/Npteliot.jpg'
 
 export const personalInfo = {
-  name: 'YESHWANTH C',
+  name: 'Yeshwanth C',
   displayName: 'Yeshwanth C',
   shortName: 'yeshwanth',
   role: 'Software Developer | Full Stack Developer | Cloud Computing Enthusiast',

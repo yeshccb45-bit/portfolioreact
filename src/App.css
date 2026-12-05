@@ -184,27 +184,45 @@
 }
 
 .nav-resume {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.95rem;
-  color: var(--text-main);
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
+  min-height: 2.65rem;
+  padding: 0.55rem 1rem;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: linear-gradient(120deg, var(--accent-primary), var(--accent-violet));
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-size: 0.84rem;
   font-weight: 600;
-  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.2);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.nav-resume::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.2) 50%, transparent 80%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-130%);
+  transition: transform 450ms ease;
+}
+
+.nav-resume:hover::before {
+  transform: translateX(130%);
 }
 
 .nav-resume:hover {
-  color: var(--accent-secondary);
   border-color: var(--accent-secondary);
-  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.32);
+  transform: translateY(-2px);
 }
 
 .nav-resume svg {
+  position: relative;
   width: 0.95rem;
   height: 0.95rem;
 }
@@ -301,6 +319,11 @@
 
 .button:hover {
   transform: translateY(-2px);
+}
+
+.button:active,
+.nav-resume:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .button-primary {

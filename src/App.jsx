@@ -14,7 +14,7 @@ import { Skills } from './components/Skills'
 
 function getInitialTheme() {
   try {
-    return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
+    return localStorage.getItem('portfolio-theme-v2') === 'dark' ? 'dark' : 'light'
   } catch {
     return 'light'
   }
@@ -33,7 +33,7 @@ function App() {
       themeMeta.setAttribute('content', theme === 'light' ? '#F5F5F3' : '#080B14')
     }
     try {
-      localStorage.setItem('portfolio-theme', theme)
+      localStorage.setItem('portfolio-theme-v2', theme)
     } catch {
       // Theme still applies in-memory when localStorage is unavailable.
     }

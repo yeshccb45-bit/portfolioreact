@@ -4,28 +4,37 @@ A responsive, single-page developer portfolio built with React and Vite.
 
 ## Features
 
-- Dark and light themes with a saved theme preference.
-- Responsive navigation, section highlights, and accessible mobile menu.
-- Reduced-motion-aware section reveals and subtle interaction states.
-- Portfolio, experience, education, certification, and contact sections.
-- Semantic page structure, keyboard focus styling, and SEO metadata.
+- Portfolio sections for about, résumé, education, skills, projects, experience, certifications, and contact.
+- Responsive navigation, section highlights, and project category filters.
+- Light theme by default, with a dark-mode toggle and saved preference.
+- Certificate image previews with a viewport-fitted modal, backdrop dismissal, and Escape-key support.
+- Copy-email action, résumé viewing and download, and existing social and project links.
+- Accessible keyboard focus, reduced-motion support, and responsive layouts.
 
 ## Tech stack
 
-- React
-- Vite
-- Vanilla CSS design tokens
+- React 19
+- Vite 8
+- CSS design tokens and component styles
 
 ## Getting started
 
-1. Install dependencies with `npm install`.
-2. Start the development server with `npm run dev`.
-3. Run `npm run build` to create the production build in `dist`.
-4. Run `npm run lint` to check the source.
+```sh
+npm install
+npm run dev
+```
 
-## Portfolio assets and links
+## Quality checks
 
-The profile and certificate images are stored in `src/assets`. Social links point to
-Yeshwanth's existing GitHub and LinkedIn profiles. Project-specific repository and demo
-URLs, and a résumé file, were not present in the repository; the résumé calls to action
-therefore open an email request rather than linking to a missing download.
+```sh
+npm run build
+npm run lint
+```
+
+Use `npm run preview` to serve the production build locally after building.
+
+## Portfolio assets and content
+
+- Personal details, navigation, project data, and certificate metadata are maintained in `src/data/portfolioData.js`.
+- Profile and certificate images are stored in `src/assets/`.
+- The résumé PDF is served from `public/resume.pdf`.

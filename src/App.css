@@ -2065,7 +2065,11 @@
 }
 
 .cert-modal-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(90vh - 9rem);
+  object-fit: contain;
+  margin-inline: auto;
   border-radius: var(--radius-sm);
 }
 

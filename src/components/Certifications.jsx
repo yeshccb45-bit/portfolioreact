@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { achievementsAndCerts, personalInfo } from '../data/portfolioData'
 import { ArrowUpRightIcon, CloseIcon, TrophyIcon } from './Icons'
 import { SectionHeading } from './SectionHeading'
@@ -75,37 +76,39 @@ export function Certifications() {
         </p>
       </div>
 
-      {selectedCert && (
-        <div
-          className="cert-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedCert.title}
-          onClick={() => setSelectedCert(null)}
-        >
-          <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="cert-modal-header">
-              <div>
-                <span className="cert-year">{selectedCert.year}</span>
-                <h3>{selectedCert.title}</h3>
+      {selectedCert &&
+        createPortal(
+          <div
+            className="cert-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+            onClick={() => setSelectedCert(null)}
+          >
+            <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="cert-modal-header">
+                <div>
+                  <span className="cert-year">{selectedCert.year}</span>
+                  <h3>{selectedCert.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="cert-modal-close"
+                  onClick={() => setSelectedCert(null)}
+                  aria-label="Close certificate preview"
+                >
+                  <CloseIcon />
+                </button>
               </div>
-              <button
-                type="button"
-                className="cert-modal-close"
-                onClick={() => setSelectedCert(null)}
-                aria-label="Close certificate preview"
-              >
-                <CloseIcon />
-              </button>
+              <img
+                src={selectedCert.image}
+                alt={`${selectedCert.title} certificate full view`}
+                className="cert-modal-img"
+              />
             </div>
-            <img
-              src={selectedCert.image}
-              alt={`${selectedCert.title} certificate full view`}
-              className="cert-modal-img"
-            />
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </section>
   )
 }

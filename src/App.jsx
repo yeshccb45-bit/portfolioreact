@@ -14,9 +14,9 @@ import { Skills } from './components/Skills'
 
 function getInitialTheme() {
   try {
-    return localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
+    return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -30,7 +30,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     const themeMeta = document.querySelector('meta[name="theme-color"]')
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#080B14')
+      themeMeta.setAttribute('content', theme === 'light' ? '#F5F5F3' : '#080B14')
     }
     try {
       localStorage.setItem('portfolio-theme', theme)

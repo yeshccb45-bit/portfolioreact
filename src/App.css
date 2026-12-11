@@ -2540,6 +2540,9 @@
 }
 
 .hero-layout {
+  width: calc(100% - var(--container-gutter) - var(--container-gutter));
+  max-width: var(--container-width);
+  margin-inline: auto;
   grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
   gap: clamp(2rem, 5vw, 5rem);
 }
@@ -2889,6 +2892,10 @@
   .hero {
     min-height: auto;
     padding-top: 7rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -48,19 +48,11 @@ export function Resume() {
           </div>
 
           <div className="resume-viewer-frame">
-            <object
-              data={`${personalInfo.resumeHref}#view=FitH&navpanes=0`}
-              type="application/pdf"
+            <iframe
+              src={`${personalInfo.resumeHref}#view=FitH&navpanes=0`}
               className="resume-pdf-object"
-              aria-label="Yeshwanth C Resume PDF"
-            >
-              <div className="resume-fallback">
-                <p>
-                  Your browser does not support inline PDF embedding. Use the options
-                  above to open or download the resume PDF.
-                </p>
-              </div>
-            </object>
+              title="Yeshwanth C Resume PDF"
+            />
           </div>
         </div>
 
